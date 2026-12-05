@@ -595,6 +595,20 @@ textarea.input {
   margin-top: var(--space-2);
 }
 
+@media (max-width: 640px) {
+  .project-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .project-row > span {
+    min-width: 0;
+  }
+
+  .project-row > span:last-child {
+    white-space: normal !important;
+  }
+}
+
 /* — case1 steps — */
 .case1-steps {
   list-style: none;
