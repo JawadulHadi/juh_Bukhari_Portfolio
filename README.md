@@ -47,7 +47,7 @@
 - **Credentials page** — every certification with topic filters and issuer verification links. The main page shows only the ones on the résumé.
 - **Case study** — the Retry → RAG Fallback → Rule-Based Floor pattern, with architecture figures and an interactive failure simulator.
 - **"Ask Jawad" agent** — a floating chat on every page, backed by Claude on the server. It supports voice input and read-aloud, and can navigate the site ("take me to projects").
-- **Six themes**, Glass by default — three glass variants over an animated system-design backdrop (Glass: gold on night, Frost: light, Nebula: violet and teal), plus Horizon (dark, ember glow), Paper (light, classical) and Mono. The choice is saved in `localStorage` and synced across tabs.
+- **Five themes**, Studio by default — a dark engineering-focused palette, three glass variants over an animated system-design backdrop (Glass: gold on night, Frost: light, Nebula: violet and teal), and Mono. The choice is saved in `localStorage` and synced across tabs.
 - **Accessibility** — honours `prefers-reduced-motion`, uses ARIA-labelled controls and semantic sections.
 - **Hardened by default** — the API key never reaches the browser, input is validated, requests are rate-limited, and security headers are set.
 

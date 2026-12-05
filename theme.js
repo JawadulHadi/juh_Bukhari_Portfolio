@@ -1,6 +1,7 @@
 (function () {
   if (window.JUHTheme) return;
-  var KEY = "juh-dc-theme-v2";
+  var KEY = "juh-dc-theme";
+  var MIGRATION_KEY = "juh-dc-theme-v2";
   var DEFAULT = "studio";
   var THEMES = {
     glass: {
@@ -161,7 +162,11 @@
   function saved() {
     try {
       var s = localStorage.getItem(KEY);
-      return THEMES[s] ? s : null;
+      if (THEMES[s]) return s;
+      s = localStorage.getItem(MIGRATION_KEY);
+      if (!THEMES[s]) return null;
+      localStorage.setItem(KEY, s);
+      return s;
     } catch (e) {
       return null;
     }
@@ -360,6 +365,7 @@
   function set(k) {
     try {
       localStorage.setItem(KEY, k);
+      localStorage.setItem(MIGRATION_KEY, k);
     } catch (e) {}
     apply(k);
   }
@@ -367,7 +373,12 @@
     return current;
   }
   window.addEventListener("storage", function (e) {
-    if (e.key === KEY && THEMES[e.newValue]) apply(e.newValue);
+    if (e.key === KEY && THEMES[e.newValue]) {
+      apply(e.newValue);
+    } else if (e.key === MIGRATION_KEY && THEMES[e.newValue]) {
+      try { localStorage.setItem(KEY, e.newValue); } catch (x) {}
+      apply(e.newValue);
+    }
   });
   // Embedded diagrams report their content height so the frame fits exactly
   // (no inner scrollbars, no dead space).

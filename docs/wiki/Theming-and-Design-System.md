@@ -2,7 +2,7 @@
 
 ## Layers
 
-1. **Classical design system** (`_ds/classical-…/styles.css`): the base tokens, including colour ramps generated in OKLCH, spacing (`--space-*`), and fonts (Cormorant Garamond for display, Lora for body). This is the **Paper** look. The folder is generated, so retune it at the source rather than editing it here.
+1. **Classical design system** (`_ds/classical-…/styles.css`): the base tokens, including colour ramps generated in OKLCH, spacing (`--space-*`), and the legacy theme fonts (Cormorant Garamond for display, Lora for body). Studio overrides these with DM Sans. The folder is generated, so retune it at the source rather than editing it here.
 2. **`theme.js`**: overrides a small set of CSS variables on `<html>` to switch themes at runtime.
 3. **Pages**: use tokens only (`var(--color-text)`, `var(--ink-accent)`, `var(--space-8)`…), so each theme applies everywhere.
 
@@ -10,18 +10,17 @@
 
 | Key | Label | Scheme | Character |
 | --- | --- | --- | --- |
-| `horizon` | Horizon | dark | Night grid, ember accent `#e8784a` |
-| `classical` | Paper | light | Paper, ink and gold. Uses the Classical tokens as-is |
-| `glass` | Glass | dark | Default. Frosted panels, gold accent `#e5b376`, animated aurora and service-graph backdrop (static under reduced motion) |
+| `studio` | Studio | dark | Default. Engineering-focused slate palette, blue accent `#78b6df`, DM Sans typography |
+| `glass` | Glass | dark | Frosted panels, gold accent `#e5b376`, animated aurora and service-graph backdrop (static under reduced motion) |
 | `frost` | Frost | light | Light frosted glass, bronze accent `#a8691f`, pastel aurora and the same animated backdrop |
 | `nebula` | Nebula | dark | Violet and teal glass, teal accent `#5eead4`, the same animated backdrop |
 | `mono` | Mono | dark | Black, white, editorial |
 
-Variables that themes override: `--color-bg`, `--color-surface`, `--color-text`, `--color-accent`, `--color-divider`, `--ink-accent`, `--muted`, `--page-grid`.
+Variables that themes override: `--color-bg`, `--color-surface`, `--color-text`, `--color-accent`, `--color-divider`, `--ink-accent`, `--muted`, `--page-grid`. Studio also overrides `--font-heading`, `--font-body` and `--font-mono`.
 
 ## Persistence
 
-- Saved in `localStorage` under **`juh-dc-theme`** (wrapped in try/catch, so private mode still works).
+- Saved in `localStorage` under **`juh-dc-theme`** (wrapped in try/catch, so private mode still works). The temporary `juh-dc-theme-v2` key is read and migrated for visitors from the Studio preview.
 - A `storage` event listener syncs the theme across open tabs.
 - Each change dispatches `window` event **`juh-theme`** with `detail` set to the theme key, and sets `data-theme` on `<html>`.
 
@@ -30,10 +29,10 @@ Variables that themes override: `--color-bg`, `--color-surface`, `--color-text`,
 | Member | Description |
 | --- | --- |
 | `THEMES` | Theme definitions |
-| `KEY` | Storage key (`juh-dc-theme`) |
+| `KEY` | Canonical storage key (`juh-dc-theme`) |
 | `get()` | The current theme key |
 | `set(key)` | Save and apply a theme |
-| `apply(key)` | Apply without saving. Unknown keys fall back to `glass` (`JUHTheme.DEFAULT`) |
+| `apply(key)` | Apply without saving. Unknown keys fall back to `studio` (`JUHTheme.DEFAULT`) |
 | `saved()` | The saved key, or `null` |
 | `reveal()` | (Re)bind scroll-reveal for `[data-reveal]` elements. A no-op under reduced motion |
 

@@ -1,5 +1,5 @@
 /* Classical — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Lora:wght@400;600&display=swap");
 
 :root {
   --color-bg: #101820;
@@ -41,10 +41,9 @@
   --color-accent-2-800: #573d14;
   --color-accent-2-900: #382810;
 
-  --font-heading: "DM Sans", system-ui, sans-serif;
+  --font-heading: "Cormorant Garamond", system-ui, sans-serif;
   --font-heading-weight: 600;
-  --font-body: "DM Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --font-body: "Lora", system-ui, sans-serif;
 
   --space-1: 4.6px;
   --space-2: 9.2px;
