@@ -103,9 +103,11 @@ html[data-theme="studio"] .btn-primary:hover {
 }
 
 html[data-theme="studio"] #top > section:first-of-type h1 {
-  font-size: clamp(52px, 6vw, 76px) !important;
+  font-size: clamp(26px, 2.1vw, 30px) !important;
   font-weight: 600 !important;
-  letter-spacing: -.05em !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.2 !important;
+  max-width: none !important;
 }
 
 html[data-theme="studio"] #top > section:first-of-type > div > p:nth-of-type(2) {
