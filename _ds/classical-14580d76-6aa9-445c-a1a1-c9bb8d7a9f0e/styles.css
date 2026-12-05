@@ -1,13 +1,13 @@
 /* Classical — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Lora:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
 :root {
-  --color-bg: #f3f2f2;
-  --color-surface: #eae9e9;
-  --color-text: #201f1d;
-  --color-accent: #b68235;
-  --color-accent-2: #ac803e;
-  --color-divider: color-mix(in srgb, #201f1d 16%, transparent);
+  --color-bg: #101820;
+  --color-surface: #1b2630;
+  --color-text: #edf2f7;
+  --color-accent: #78b6df;
+  --color-accent-2: #78b6df;
+  --color-divider: rgba(237, 242, 247, .14);
 
   /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
      same step of any role matches the others in visual value. */
@@ -41,12 +41,10 @@
   --color-accent-2-800: #573d14;
   --color-accent-2-900: #382810;
 
-  --font-heading: "Cormorant Garamond", system-ui, sans-serif;
+  --font-heading: "DM Sans", system-ui, sans-serif;
   --font-heading-weight: 600;
-  /* review round 3: bold retired — semibold is the
-     interface headings' ceiling (they need the weight at small sizes); display
-     text goes lighter still, to the normal cut (see the deck) */
-  --font-body: "Lora", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
 
   --space-1: 4.6px;
   --space-2: 9.2px;
@@ -74,6 +72,57 @@ body {
   font-size: 15px;
   line-height: 1.55;
   font-weight: 400;
+}
+
+html[data-theme="studio"] body {
+  background-color: var(--color-bg);
+  background-image: none;
+}
+
+html[data-theme="studio"] header {
+  background: color-mix(in srgb, var(--color-bg) 94%, transparent) !important;
+  backdrop-filter: blur(16px);
+  border-bottom-color: var(--color-divider) !important;
+}
+
+html[data-theme="studio"] .plate {
+  filter: none;
+  border: 1px solid var(--color-divider);
+  outline: 0;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+}
+
+html[data-theme="studio"] .btn-primary {
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+html[data-theme="studio"] .btn-primary:hover {
+  background: color-mix(in srgb, var(--color-accent) 86%, var(--color-text));
+}
+
+html[data-theme="studio"] #top > section:first-of-type h1 {
+  font-size: clamp(52px, 6vw, 76px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.05em !important;
+}
+
+html[data-theme="studio"] #top > section:first-of-type > div > p:nth-of-type(2) {
+  font-style: normal !important;
+  font-weight: 500;
+}
+
+html[data-theme="studio"] #top > section:first-of-type > div > p:last-of-type {
+  text-align: left !important;
+  hyphens: none !important;
+}
+
+html[data-theme="studio"] code,
+html[data-theme="studio"] pre,
+html[data-theme="studio"] kbd,
+html[data-theme="studio"] samp {
+  font-family: var(--font-mono);
 }
 
 h1,

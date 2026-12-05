@@ -1,7 +1,7 @@
 (function () {
   if (window.JUHTheme) return;
-  var KEY = "juh-dc-theme";
-  var DEFAULT = "glass";
+  var KEY = "juh-dc-theme-v2";
+  var DEFAULT = "studio";
   var THEMES = {
     glass: {
       label: "Glass",
@@ -111,6 +111,24 @@
         "--page-grid": "none",
       },
     },
+    studio: {
+      label: "Studio",
+      desc: "Studio: clear engineering portfolio with a restrained blue accent",
+      scheme: "dark",
+      vars: {
+        "--color-bg": "#101820",
+        "--color-surface": "#1b2630",
+        "--color-text": "#edf2f7",
+        "--color-accent": "#78b6df",
+        "--ink-accent": "#78b6df",
+        "--muted": "#a8b4c0",
+        "--color-divider": "rgba(237,242,247,.14)",
+        "--page-grid": "none",
+        "--font-heading": "'DM Sans',system-ui,sans-serif",
+        "--font-body": "'DM Sans',system-ui,sans-serif",
+        "--font-mono": "'IBM Plex Mono',monospace",
+      },
+    },
   };
   var VARS = [
     "--color-bg",
@@ -134,6 +152,9 @@
     "--g-node",
     "--g-node-line",
     "--g-sheen",
+    "--font-heading",
+    "--font-body",
+    "--font-mono",
   ];
   var current = null;
 
