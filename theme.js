@@ -1,7 +1,8 @@
 (function () {
   if (window.JUHTheme) return;
   var KEY = "juh-dc-theme";
-  var DEFAULT = "glass";
+  var MIGRATION_KEY = "juh-dc-theme-v2";
+  var DEFAULT = "studio";
   var THEMES = {
     glass: {
       label: "Glass",
@@ -111,6 +112,24 @@
         "--page-grid": "none",
       },
     },
+    studio: {
+      label: "Studio",
+      desc: "Studio: clear engineering portfolio with a restrained blue accent",
+      scheme: "dark",
+      vars: {
+        "--color-bg": "#101820",
+        "--color-surface": "#1b2630",
+        "--color-text": "#edf2f7",
+        "--color-accent": "#78b6df",
+        "--ink-accent": "#78b6df",
+        "--muted": "#a8b4c0",
+        "--color-divider": "rgba(237,242,247,.14)",
+        "--page-grid": "none",
+        "--font-heading": "'DM Sans',system-ui,sans-serif",
+        "--font-body": "'DM Sans',system-ui,sans-serif",
+        "--font-mono": "'IBM Plex Mono',monospace",
+      },
+    },
   };
   var VARS = [
     "--color-bg",
@@ -134,13 +153,20 @@
     "--g-node",
     "--g-node-line",
     "--g-sheen",
+    "--font-heading",
+    "--font-body",
+    "--font-mono",
   ];
   var current = null;
 
   function saved() {
     try {
       var s = localStorage.getItem(KEY);
-      return THEMES[s] ? s : null;
+      if (THEMES[s]) return s;
+      s = localStorage.getItem(MIGRATION_KEY);
+      if (!THEMES[s]) return null;
+      localStorage.setItem(KEY, s);
+      return s;
     } catch (e) {
       return null;
     }
@@ -339,6 +365,7 @@
   function set(k) {
     try {
       localStorage.setItem(KEY, k);
+      localStorage.setItem(MIGRATION_KEY, k);
     } catch (e) {}
     apply(k);
   }
@@ -346,7 +373,12 @@
     return current;
   }
   window.addEventListener("storage", function (e) {
-    if (e.key === KEY && THEMES[e.newValue]) apply(e.newValue);
+    if (e.key === KEY && THEMES[e.newValue]) {
+      apply(e.newValue);
+    } else if (e.key === MIGRATION_KEY && THEMES[e.newValue]) {
+      try { localStorage.setItem(KEY, e.newValue); } catch (x) {}
+      apply(e.newValue);
+    }
   });
   // Embedded diagrams report their content height so the frame fits exactly
   // (no inner scrollbars, no dead space).
