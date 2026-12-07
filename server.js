@@ -28,6 +28,19 @@ app.use((req, res, next) => {
   next();
 });
 
+// Reject cross-origin state-changing requests. Browsers send Origin on POST;
+// Referer is a fallback for clients that omit it. Safe methods remain exempt.
+app.use((req, res, next) => {
+  if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
+
+  const source = req.get("Origin") || req.get("Referer");
+  try {
+    if (source && new URL(source).host === req.get("host")) return next();
+  } catch {}
+
+  return res.status(403).json({ error: "csrf_validation_failed" });
+});
+
 app.post("/api/agent", express.json({ limit: "64kb" }), async (req, res) => {
   try {
     const result = await handleAgentRequest(req.body, req.ip);
