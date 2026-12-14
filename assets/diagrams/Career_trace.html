@@ -233,14 +233,14 @@
   <body>
     <div class="panel">
       <div>
-        <p class="eyebrow">Career trace · 3 roles · shared month scale</p>
+        <p class="eyebrow">Career trace · 4 roles · shared month scale</p>
         <h3 class="h3">Spans on a shared month scale</h3>
       </div>
       <div
         class="trace"
         id="trace"
         role="img"
-        aria-label="Career trace: three roles plotted on one shared month axis from the earliest start to today."
+        aria-label="Career trace: four roles plotted on one shared month axis from the earliest start to today."
       ></div>
       <p class="note">
         Read it like a request trace: one root span for the whole career, one
@@ -251,11 +251,19 @@
       (() => {
         const ROLES = [
           {
+            id: "cons",
+            title: "Lead Backend Developer (Consultant)",
+            employer: "MicroAgility",
+            start: [2026, 7],
+            end: null,
+            tone: "var(--blue)",
+          },
+          {
             id: "lead",
-            title: "Backend Lead Engineer",
+            title: "Lead Backend Developer",
             employer: "MicroAgility",
             start: [2024, 0],
-            end: null,
+            end: [2026, 7],
             tone: "var(--blue)",
           },
           {
