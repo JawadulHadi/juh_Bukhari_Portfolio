@@ -26,7 +26,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Experience now shows the part-time consulting role at MicroAgility (Aug 2026 – Present) and ends the full-time Lead Backend Developer role in Aug 2026, in the experience section, both career diagrams, the Ask Jawad facts and `resume.pdf`.
 - Credentials now come from the 10 Oct 2026 register: 75 unique (was 53), adding 20 Google Cloud Skills Boost badges and the full IBM and Microsoft Learning sets.
 - Metric copy matches the résumé exactly: "from 12s to under 2s (83%)", "cut AI integration complexity by 60%", "zero AI failures during live LLM outages", "no cross-tenant data exposure incidents to date". "99.9% uptime" is shown only with the Backend Software Engineer role; the home metric tile now shows the 60% gateway result instead.
-- Headline reads "Backend Lead / Architect"; role dates use en dashes ("Jan 2024 – Present"); British spelling (programme, modelled, centre).
+- Headline reads "Backend Lead / Architect"; role dates use en dashes ("Mar 2022 – Jan 2024"); British spelling (programme, modelled, centre).
 - Removed figures that aren't on the résumé from Selected work (tenancy levels, role and permission counts).
 - `resume.pdf` replaced with the 10 Oct 2026 revision.
 - Case study metrics match the résumé: "60% cut in AI integration complexity" over OpenAI, Gemini and Anthropic replaces "~60% less AI code surface" across five providers; the unconfirmed "5 production AI workflows" and "0 new infrastructure" tiles are removed.
