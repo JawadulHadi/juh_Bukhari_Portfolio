@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- `/talentnix`: the Talentnix case study (multi-tenant design, AI features with rule-based fallbacks, email and inbox, Microsoft 365 interviews, career sites, and the earlier iAgility and AgileBrains work), linked from the Talentnix ATS card and the nav.
 - Glass is now the default theme for new visitors, with two more glass variants: Frost (light) and Nebula (violet and teal). Glass variants share one animated backdrop whose colours come from the theme's `--g-*` tokens.
 - Glass theme: frosted, translucent panels with a light sheen over an animated backdrop (drifting aurora, service nodes and traffic flowing along their edges). Motion stops under `prefers-reduced-motion`.
 - `#stack`: a "GitHub activity" block with the 3D contribution calendar generated daily by the profile repo; it follows the theme and hides itself until the image exists.
@@ -23,6 +24,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Credentials and both "Designing for AI failure" pages now use the black-and-red design of the home page, with the theme picker removed there. The animated diagrams use a black background and say "Lead Backend Developer". Cognitive Class has its own colour in the credentials chart.
+
+- One title everywhere: "Lead Backend Developer", matching the résumé (home page, `/classic`, case studies, "Ask Jawad"). iAgility and AgileBrains cards say "Backend Software Engineer".
+- Case studies are one series: Talentnix (1) → Designing for AI failure, part 1 (2) → part 2 (3), with a step bar on each page. "Case study" in every nav and `/case-study` now go to `/talentnix`.
+- `/credentials` waffle: issuers ordered largest first in both the squares and the legend, column count picked from the total so the grid fills evenly, a distinct colour for every issuer, tap or click to pin an issuer, a shorter entry animation that respects reduced motion, and issuer names on hover.
+- `server.js`: every HTML page is read once at startup instead of on each request.
+- Home page: new black-on-red design with the new portrait, consultant timeline, four product cards, case study and résumé links, and a credentials section whose totals come from `certs.js`. The previous home page, with "Ask Jawad" and the diagrams, moves to `/classic`.
 - Credentials: 44 more verified credentials added from the full list (Microsoft Learning modules, newer Claude Academy courses and one Credly badge), for 118 in all. Totals on the home page, `/credentials` and "Ask Jawad" now say 118.
 
 - Experience now shows the part-time consulting role at MicroAgility (Aug 2026 – Present) and ends the full-time Lead Backend Developer role in Aug 2026, in the experience section, both career diagrams, the Ask Jawad facts and `resume.pdf`. The internal ATS line now names it as the Talentnix ATS backend. Selected work describes the Talentnix ATS in full, the HRMS work added since Aug 2026, and the hand-written iAgility and AgileBrains backends. The APAC Management System card now matches its LinkedIn project entry, and nine IBM SkillsBuild badges show their real 2024 issue dates (they read 2026).

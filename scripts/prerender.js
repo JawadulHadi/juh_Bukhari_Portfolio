@@ -73,7 +73,7 @@ function issuerLine(w) {
 }
 
 const pages = {
-  "lib/public/index.html"(html, w) {
+  "lib/public/classic.html"(html, w) {
     const v = renderVals(html, w);
     return [
       nav(v.nav),

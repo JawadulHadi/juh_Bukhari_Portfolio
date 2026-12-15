@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import agent from "./api/_agent.js";
@@ -12,7 +13,9 @@ const PORT = process.env.PORT || 3000;
 const LEGACY_HTML_REDIRECTS = {
   index: "/",
   case1: "/case1",
-  "case-study": "/case1",
+  "case-study": "/talentnix",
+  talentnix: "/talentnix",
+  classic: "/classic",
   "case1-2": "/case2",
   case2: "/case2",
   credentials: "/credentials",
@@ -95,21 +98,24 @@ app.get("/favicon.svg", (req, res) =>
   res.sendFile(path.join(__dirname, "assets/favicon.svg")),
 );
 
-// Page routes — HTML files live under lib/ now.
-app.get("/", (req, res) =>
-  res.sendFile(path.join(__dirname, "lib/public/index.html")),
-);
-app.get("/credentials", (req, res) =>
-  res.sendFile(path.join(__dirname, "lib/public/credentials.html")),
-);
-app.get("/case1", (req, res) =>
-  res.sendFile(path.join(__dirname, "lib/cases/case1.html")),
-);
-app.get("/case2", (req, res) =>
-  res.sendFile(path.join(__dirname, "lib/cases/case2.html")),
-);
+// Page routes — HTML files live under lib/. Each page is read once at startup,
+// so the handlers do no file-system work per request. Paths stay literal for
+// Vercel's file tracing.
+const PAGES = {
+  "/": fs.readFileSync(path.join(__dirname, "lib/public/index.html")),
+  "/classic": fs.readFileSync(path.join(__dirname, "lib/public/classic.html")),
+  "/credentials": fs.readFileSync(
+    path.join(__dirname, "lib/public/credentials.html"),
+  ),
+  "/talentnix": fs.readFileSync(path.join(__dirname, "lib/cases/talentnix.html")),
+  "/case1": fs.readFileSync(path.join(__dirname, "lib/cases/case1.html")),
+  "/case2": fs.readFileSync(path.join(__dirname, "lib/cases/case2.html")),
+};
+for (const [route, html] of Object.entries(PAGES)) {
+  app.get(route, (req, res) => res.type("html").send(html));
+}
 app.get("/case1-2", (req, res) => res.redirect(301, "/case2"));
-app.get("/case-study", (req, res) => res.redirect(301, "/case1"));
+app.get("/case-study", (req, res) => res.redirect(301, "/talentnix"));
 
 // Static assets — only these root files and directories are public. Paths are
 // literal so Vercel's file tracing bundles them into the function.

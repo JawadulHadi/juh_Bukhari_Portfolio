@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talentnix case study · Jawad Ul Hadi</title>
+<meta name="description" content="A case study of the backend architecture behind Talentnix, an AI recruiting platform: multi-tenant design, AI features with rule-based fallbacks, email and inbox, Microsoft 365 interviews and branded career sites.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Talentnix: an AI recruiting platform that keeps working when the AI doesn't">
+<meta property="og:url" content="https://juhbukhari.vercel.app/talentnix">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#e63946;--red2:#a91c15;--blk:#0b0b0b;--blk2:#161616;--line:#2c2c2c;--ink:#f3efe9;--mute:#b3aca4;--dim:#857e77}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--blk);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,54px)}
+h2{font-size:clamp(28px,3.6vw,42px);max-width:22ch}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.red{background:var(--red);color:var(--blk)}
+.red a{color:var(--blk)}
+.red .mute{color:#1e0605}
+.mute{color:var(--mute)}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.86em}
+code{overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .who{font-weight:700;font-size:17px;margin:0 0 18px}
+.hero .lede{font-size:18px;margin:18px 0 24px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:0;padding:0;list-style:none;border-top:2px solid var(--blk);padding-top:16px}
+.figs b{display:block;font-size:clamp(30px,3.4vw,40px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.figs span{font-size:14.5px;line-height:1.35;display:block;margin-top:5px}
+.dia{background:var(--blk);border-radius:6px;padding:10px}
+.dia svg{display:block;width:100%;min-width:620px;height:auto}
+.dia text{font-family:"DM Sans",system-ui,sans-serif}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* nav */
+nav[aria-label="Sections"]{position:sticky;top:64px;z-index:5;background:var(--blk);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav[aria-label="Sections"] .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav[aria-label="Sections"] a{flex:none;padding:13px 12px;min-height:44px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;border-bottom:2px solid transparent}
+nav[aria-label="Sections"] a:hover{color:var(--ink);border-bottom-color:var(--red)}
+nav[aria-label="Sections"] a.home{color:var(--ink);font-weight:700}
+@media(max-width:900px){nav[aria-label="Sections"]{position:static}}
+/* sections */
+section+section{border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);margin-bottom:28px}
+.head p:last-child{margin-bottom:0}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--blk2);border:1px solid var(--line);border-radius:6px;padding:20px}
+.card p{font-size:15.5px;margin:8px 0 0}
+.card .why{color:var(--mute)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{flex:1 1 150px;background:var(--blk2);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:4px;padding:12px 14px;font-size:15px;line-height:1.35}
+.steps li b{display:block;font-size:15.5px;margin-bottom:4px}
+.red .steps li{background:var(--red2);border-color:#7d140f;border-top-color:var(--blk);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--mute);font-size:14px}
+td:first-child{font-weight:700}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--red);color:#ff8a82;white-space:nowrap}
+.chip.built{border-style:dashed;border-color:var(--dim);color:var(--mute)}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:24px}
+.ladder div{padding:18px 20px;border-left:3px solid var(--blk)}
+.ladder div:first-child{border-left:0}
+.ladder b{font-size:22px;display:block;margin-bottom:6px;line-height:1.15}
+.ladder p{font-size:15.5px;margin:0}
+@media(max-width:760px){.ladder{grid-template-columns:minmax(0,1fr)}.ladder div{border-left:0;border-top:2px solid var(--blk)}.ladder div:first-child{border-top:0}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin-bottom:8px}
+.state{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px;font-weight:700;font-size:15px}
+.state span{padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:var(--blk2)}
+.state span.on{background:var(--red);color:var(--blk);border-color:var(--red)}
+.state i{font-style:normal;color:var(--dim)}
+footer{font-size:14px;color:var(--mute)}
+footer p{max-width:90ch}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+<style id="juh-site-chrome">
+.jnav{position:sticky;top:0;z-index:100;background:rgba(6,6,6,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #1a1a1a;font-family:Inter,system-ui,sans-serif}
+.jnav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.jnav-logo{font-weight:800;font-size:18px;letter-spacing:-.5px;color:#f0f0f0;text-decoration:none}
+.jnav-logo span{color:#e63946}
+.jnav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.jnav-links a{font-size:13px;font-weight:500;color:#888;text-decoration:none;transition:color .2s;text-transform:uppercase;letter-spacing:.5px}
+.jnav-links a:hover,.jnav-links a[aria-current="page"]{color:#e63946}
+@media(max-width:768px){.jnav{position:relative}.jnav-inner{height:auto;padding-block:12px;flex-wrap:wrap;gap:8px 20px}.jnav-links{flex-wrap:wrap;gap:6px 16px}}
+.jfoot{border-top:1px solid #1a1a1a;padding:24px 0;font-family:Inter,system-ui,sans-serif}
+.jfoot-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:#888}
+.jfoot-inner a{color:inherit;text-decoration:underline}
+.jfoot-quote{font-style:italic;opacity:.6}
+</style>
+</head>
+<body>
+<nav class="jnav" aria-label="Primary"><div class="jnav-inner"><a href="/" class="jnav-logo">JUH<span>.</span></a><ul class="jnav-links"><li><a href="/#experience">Experience</a></li><li><a href="/#work">Work</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#stack">Stack</a></li><li><a href="/talentnix">Case study</a></li><li><a href="/credentials">Credentials</a></li><li><a href="/#services">Services</a></li><li><a href="/#contact">Contact</a></li></ul></div></nav>
+
+<header class="band red hero">
+ <div class="wrap">
+  <div>
+   <p class="who">Jawad Ul Hadi · Lead Backend Developer, MicroAgility · 2024 to 2026</p>
+   <h1>Talentnix: an AI recruiting platform that keeps working when the AI doesn't</h1>
+   <p class="lede">I led the backend of Talentnix, a multi-tenant applicant tracking system for recruitment agencies and HR teams in the Asia-Pacific region. I designed how tenants stay isolated, how AI is used without being depended on, and how email, interviews and career sites plug in.</p>
+   <ul class="figs">
+    <li><b>~28</b><span>backend modules, NestJS and TypeScript</span></li>
+    <li><b>5</b><span>AI features, each with a rule-based fallback</span></li>
+    <li><b>60%</b><span>smaller AI integration surface after one AI gateway</span></li>
+    <li><b>0</b><span>cross-tenant data exposure incidents</span></li>
+   </ul>
+  </div>
+  <figure class="dia scroll" style="margin:0" aria-label="Talentnix backend architecture diagram">
+   <svg viewBox="0 0 720 470" role="img" aria-labelledby="dt">
+    <title id="dt">Clients call a NestJS API that scopes every request to one tenant. Queued workers handle AI and email. Data sits in MongoDB, MeiliSearch, Redis and cloud storage. One AI gateway fronts several model providers with a rule-based floor.</title>
+    <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e63946"/></marker></defs>
+    <g fill="none" stroke="#e63946" stroke-width="2" marker-end="url(#ah)">
+     <path d="M168 78H228"/><path d="M168 163H228"/><path d="M168 248H228"/>
+     <path d="M492 112H546"/><path d="M492 182H546"/><path d="M492 252H546"/>
+     <path d="M360 300V338"/>
+     <path d="M440 300L560 360"/>
+     <path d="M240 300L160 360"/>
+    </g>
+    <g font-size="13" fill="#b3aca4"><text x="16" y="24">Who calls it</text><text x="236" y="24">Talentnix backend</text><text x="556" y="24">Data</text></g>
+    <g fill="#161616" stroke="#3a3a3a">
+     <rect x="16" y="50" width="152" height="56" rx="5"/><rect x="16" y="135" width="152" height="56" rx="5"/><rect x="16" y="220" width="152" height="56" rx="5"/>
+     <rect x="556" y="50" width="148" height="44" rx="5"/><rect x="556" y="102" width="148" height="44" rx="5"/><rect x="556" y="160" width="148" height="44" rx="5"/><rect x="556" y="230" width="148" height="44" rx="5"/>
+    </g>
+    <g fill="#f3efe9" font-size="14" font-weight="700">
+     <text x="28" y="75">Recruiter app</text><text x="28" y="160">Career sites</text><text x="28" y="245">Candidates</text>
+     <text x="568" y="77">MongoDB</text><text x="568" y="129">MeiliSearch</text><text x="568" y="187">Redis + BullMQ</text><text x="568" y="257">Cloud storage</text>
+    </g>
+    <g fill="#b3aca4" font-size="12.5">
+     <text x="28" y="94">Angular, roles, kanban</text><text x="28" y="179">white-label, own domain</text><text x="28" y="264">apply, email replies</text>
+    </g>
+    <rect x="230" y="44" width="262" height="256" rx="6" fill="#e63946"/>
+    <g fill="#0b0b0b">
+     <text x="246" y="72" font-size="16" font-weight="800">NestJS API</text>
+     <text x="246" y="92" font-size="12.5">tenant interceptor, JWT, roles, permissions</text>
+    </g>
+    <g fill="#0b0b0b" stroke="none">
+     <rect x="246" y="106" width="230" height="34" rx="4"/><rect x="246" y="148" width="230" height="34" rx="4"/><rect x="246" y="190" width="230" height="34" rx="4"/><rect x="246" y="232" width="230" height="52" rx="4"/>
+    </g>
+    <g fill="#f3efe9" font-size="13.5" font-weight="700">
+     <text x="258" y="128">Jobs, pipeline, scorecards</text><text x="258" y="170">Applicants and parsing</text><text x="258" y="212">Messaging, inbox, templates</text><text x="258" y="254">Queue workers</text>
+    </g>
+    <text x="258" y="273" fill="#b3aca4" font-size="12.5">parse, score, email, webhooks</text>
+    <rect x="236" y="340" width="248" height="112" rx="6" fill="#161616" stroke="#e63946" stroke-width="2"/>
+    <text x="252" y="366" fill="#f3efe9" font-size="15" font-weight="800">Unified AI gateway</text>
+    <text x="252" y="388" fill="#b3aca4" font-size="12.5">one contract for every feature</text>
+    <text x="252" y="412" fill="#f3efe9" font-size="13">Gemini 2.5 Flash · OpenAI · Anthropic</text>
+    <text x="252" y="436" fill="#ff8a82" font-size="13" font-weight="700">rule-based floor if all fail</text>
+    <g fill="#161616" stroke="#3a3a3a"><rect x="16" y="362" width="190" height="90" rx="5"/><rect x="520" y="362" width="184" height="90" rx="5"/></g>
+    <g fill="#f3efe9" font-size="14" font-weight="700"><text x="28" y="386">Postal email</text><text x="532" y="386">Microsoft 365</text></g>
+    <g fill="#b3aca4" font-size="12.5"><text x="28" y="406">recruiter-named sender</text><text x="28" y="424">two-way threads, inbox</text><text x="28" y="442">WhatsApp via Twilio</text><text x="532" y="406">Outlook invites</text><text x="532" y="424">Teams meeting links</text><text x="532" y="442">n8n workflows</text></g>
+   </svg>
+  </figure>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a class="home" href="/">← Portfolio</a><a href="#role">My role</a><a href="#tenancy">Tenancy</a><a href="#ai">AI features</a><a href="#failure">Designing for failure</a><a href="#ingest">Resume pipeline</a><a href="#email">Email and inbox</a><a href="#m365">Teams interviews</a><a href="#careers">Career sites</a><a href="#practice">How I worked</a><a href="#earlier">iAgility and AgileBrains</a><a href="#lessons">Lessons</a>
+</div></nav>
+
+<main>
+<section id="role" class="band"><div class="wrap">
+ <nav aria-label="Talentnix case study, 3 parts" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 28px; font-size: 14px;"><span style="color: var(--mute); font-weight: 600; margin-right: 4px;">Talentnix case study:</span><a href="/talentnix" aria-current="page" style="text-decoration: none; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--red); color: var(--blk); font-weight: 700; white-space: nowrap; background: var(--red);">1 · The Talentnix platform</a><span aria-hidden="true" style="color: var(--mute)">→</span><a href="/case1" style="text-decoration: none; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); color: var(--mute); font-weight: 500; white-space: nowrap;">2 · Designing for AI failure, part 1</a><span aria-hidden="true" style="color: var(--mute)">→</span><a href="/case2" style="text-decoration: none; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); color: var(--mute); font-weight: 500; white-space: nowrap;">3 · Designing for AI failure, part 2</a></nav>
+ <div class="head">
+  <h2>I owned the backend and the decisions behind it</h2>
+  <div>
+   <p>Talentnix covers the whole hiring loop: a branded career site, a public apply flow, AI-parsed candidate profiles, a permissioned kanban pipeline, scorecards, email, and a recruiting assistant. I worked with a frontend lead and a small team, and built much of the backend myself using Claude Code and Gemini 2.5 Flash.</p>
+   <p class="mute">Stack: NestJS 11, TypeScript 5 in strict mode, Node.js, MongoDB with Mongoose, MeiliSearch, BullMQ on Redis, Google Cloud Storage, Postal, n8n, Angular on the frontend.</p>
+  </div>
+ </div>
+ <div class="grid" id="decisions">
+  <div class="card">
+   <h3>Tenant isolation by construction</h3>
+   <p>The tenant ID is part of the token, the request context and the type of every data call.</p>
+   <p class="why">Why: in a shared SaaS, one missed filter is a breach, so it can't depend on reviewers noticing.</p>
+  </div>
+  <div class="card">
+   <h3>AI as a utility, not the backbone</h3>
+   <p>Rules handle the bounded recruiting tasks first; AI covers the cases rules can't.</p>
+   <p class="why">Why: the hiring loop must keep running during a provider outage.</p>
+  </div>
+  <div class="card">
+   <h3>One AI gateway for every provider</h3>
+   <p>Features call one service. Providers sit behind it in a priority list with automatic failover.</p>
+   <p class="why">Why: it cut AI integration code by about 60% and made switching models a config change.</p>
+  </div>
+  <div class="card">
+   <h3>Async spine for heavy work</h3>
+   <p>Parsing, scoring, embeddings, email and webhooks run in BullMQ workers.</p>
+   <p class="why">Why: user requests answer quickly while thousands of jobs run behind them.</p>
+  </div>
+  <div class="card">
+   <h3>Self-hosted email with an inbox</h3>
+   <p>Postal sends under the recruiter's name, and replies thread into a shared inbox.</p>
+   <p class="why">Why: recruiting is a conversation, and candidates answer people, not no-reply addresses.</p>
+  </div>
+  <div class="card">
+   <h3>Integrations that can fail safely</h3>
+   <p>Microsoft 365, n8n and WhatsApp switch themselves off when not configured, and never block the core action.</p>
+   <p class="why">Why: an interview record should never be lost because a third party returned an error.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="tenancy" class="band"><div class="wrap">
+ <div class="head">
+  <h2>Every request is scoped to one tenant before it reaches business logic</h2>
+  <div>
+   <p>Customers are organisations in a three-level hierarchy (platform, parent, child), so an agency can later run several client brands under one login. The tenant ID travels in the JWT, is injected by an interceptor, and is required by every repository call.</p>
+   <p>The same rule holds outside the main database: search queries filter on the tenant attribute, every queued job carries its tenant and is checked before it runs, and file paths in storage are tenant-namespaced. On login, one bootstrap call loads the tenant's working state, so the app opens without a cascade of requests.</p>
+  </div>
+ </div>
+ <ol class="steps" aria-label="Request lifecycle">
+  <li><b>Logging</b>middleware records the request</li>
+  <li><b>JWT guard</b>public routes opt out explicitly</li>
+  <li><b>Tenant interceptor</b>attaches the organisation context</li>
+  <li><b>Validation</b>DTOs checked with class-validator</li>
+  <li><b>Roles and permissions</b>company and per-position roles</li>
+  <li><b>Service and repository</b>queries always carry the tenant</li>
+  <li><b>Response envelope</b>one success and error shape</li>
+ </ol>
+ <p class="mute" style="margin-top:18px">Pipeline permissions go one level deeper: each stage can be limited to certain roles for viewing or editing, worked out from the user's hiring-team membership.</p>
+</div></section>
+
+<section id="ai" class="band"><div class="wrap">
+ <div class="head">
+  <h2>Five AI features, each with a deterministic answer behind it</h2>
+  <div>
+   <p>Every feature calls one internal service rather than a provider SDK. The model is a configuration choice, and the rule-based path is written and tested first, with AI switched off. I picked the smallest model tier that does the job reliably, because extraction and short explanations don't need a frontier model.</p>
+  </div>
+ </div>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Feature</th><th>What the AI does</th><th>What happens if the AI fails</th><th>Status</th></tr></thead>
+  <tbody id="feat">
+   <tr>
+    <td data-l="Feature">Resume parsing</td>
+    <td data-l="What the AI does">Extracts contact details, history, skills and education into a strict JSON schema</td>
+    <td data-l="What happens if the AI fails">Regex and section-anchor parser; PDF, Word and OCR extraction</td>
+    <td data-l="Status"><span class="chip">Live</span></td>
+   </tr>
+   <tr>
+    <td data-l="Feature">Match evaluation</td>
+    <td data-l="What the AI does">Explains a candidate's fit across skills, experience, education and location</td>
+    <td data-l="What happens if the AI fails">The deterministic score stands on its own</td>
+    <td data-l="Status"><span class="chip">Live</span></td>
+   </tr>
+   <tr>
+    <td data-l="Feature">Recruiting assistant</td>
+    <td data-l="What the AI does">Chat scoped to one job or candidate, with tool calls to real services and saved sessions</td>
+    <td data-l="What happens if the AI fails">Shows the top matching records directly, without generated text</td>
+    <td data-l="Status"><span class="chip">Live</span></td>
+   </tr>
+   <tr>
+    <td data-l="Feature">Interview questions</td>
+    <td data-l="What the AI does">Role-aware technical, behavioural and gap-focused questions</td>
+    <td data-l="What happens if the AI fails">Curated question bank by role</td>
+    <td data-l="Status"><span class="chip built">Built</span></td>
+   </tr>
+   <tr>
+    <td data-l="Feature">Hiring verdict</td>
+    <td data-l="What the AI does">Advance, hold or pass, with the evidence it used</td>
+    <td data-l="What happens if the AI fails">Score-threshold recommendation matrix</td>
+    <td data-l="Status"><span class="chip built">Built</span></td>
+   </tr>
+  </tbody>
+ </table></div>
+ <p class="mute" style="margin-top:16px">Scores themselves come from a deterministic scorer (skills, experience, education and location). The AI writes the explanation beside the score, so a recruiter sees why, and no ranking depends on model output.</p>
+</div></section>
+
+<section id="failure" class="band red"><div class="wrap">
+ <h2>Designing for AI failure: a three-step ladder every feature inherits</h2>
+ <p style="margin-top:16px">Provider outages, rate limits, slow responses and confident wrong answers are routine in production. The goal was that a recruiter never meets an error screen because a model provider had a bad day.</p>
+ <div class="ladder">
+  <div><b>1. Retry in the queue</b><p>Heavy AI work runs in BullMQ workers with exponential backoff and jitter. Workers are idempotent, and a circuit breaker stops retry storms against a failing provider. If the primary provider is down, the gateway fails over to the next one.</p></div>
+  <div><b>2. Fall back to retrieval</b><p>If generation still fails, the system searches tenant-scoped vectors and shows ranked, cited evidence instead of prose. Embeddings are cut from 3072 to 768 dimensions, a quarter of the storage.</p></div>
+  <div><b>3. Hit the rule floor</b><p>Regex and section parsers, a skill-overlap scorer, a curated question bank and a threshold-based verdict. Low-confidence AI output drops to this path too, and every response records whether it came from AI or rules.</p></div>
+ </div>
+ <p style="margin-top:22px">The full write-up is in my case study <a href="/case1">Designing for AI failure</a>.</p>
+</div></section>
+
+<section id="ingest" class="band"><div class="wrap">
+ <div class="head">
+  <h2>A resume goes in, a structured candidate comes out, and the upload never waits on AI</h2>
+  <div>
+   <p>The upload endpoint validates the file, stores it and answers straight away. A worker does the rest. AI output is accepted only if it passes rule checks: emails must match a pattern, skills must normalise against a dictionary, dates must parse. AI never writes straight into the applicant record.</p>
+   <p>Two fixes I'm glad of: text extraction and file storage now run at the same time, which shortened uploads, and a duplicate scoring call that ran twice per candidate was removed, which halved AI work on that path.</p>
+  </div>
+ </div>
+ <ol class="steps" aria-label="Resume ingestion steps">
+  <li><b>Upload</b>validate, store, answer with a job ID</li>
+  <li><b>Queue</b>retries with backoff</li>
+  <li><b>Extract text</b>PDF, Word, OCR for scans</li>
+  <li><b>AI parse</b>strict JSON schema</li>
+  <li><b>Rule check or fallback</b>low confidence goes to the parser</li>
+  <li><b>Save and index</b>profile, search index, match score</li>
+ </ol>
+</div></section>
+
+<section id="email" class="band"><div class="wrap">
+ <div class="two">
+  <div>
+   <h2>Email that reads like it came from the recruiter</h2>
+   <p style="margin-top:16px">Rather than a third-party email API, Talentnix sends through a self-hosted Postal server. Each message goes out under the recruiter's name, and candidate replies thread back into the right conversation.</p>
+  </div>
+  <ul class="plain">
+   <li>Template engine with variable substitution, attachments, a separate signature editor and an organisation-wide default subject.</li>
+   <li>Two-way threading per candidate, with rich-text composition.</li>
+   <li>A company-wide inbox that filters to "mine" or everyone, with full-text search.</li>
+   <li>Open and click tracking through Postal webhooks.</li>
+   <li>WhatsApp messages through Twilio for candidates who live there, and workflow triggers to n8n signed with HMAC.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="m365" class="band"><div class="wrap">
+ <div class="head">
+  <h2>Interviews land in Outlook with a Teams link, and a Microsoft failure never loses one</h2>
+  <div>
+   <p>The first version used Microsoft Graph with app-level permissions: it sends Outlook email, creates calendar events with Teams meetings attached, and posts hiring updates to Teams channels as cards.</p>
+   <p>For the multi-tenant product I designed the next step: each customer connects its own Microsoft 365 tenant, never a shared one, and each recruiter connects their own mailbox. That gives real invites and RSVPs with the least access.</p>
+  </div>
+ </div>
+ <div class="grid" id="m365c">
+  <div class="card">
+   <h3>Per-recruiter connection</h3>
+   <p>OAuth with PKCE and a signed, short-lived state. The callback trusts only that state to pick the tenant.</p>
+  </div>
+  <div class="card">
+   <h3>Tokens kept safe</h3>
+   <p>Refresh tokens are encrypted at rest with AES-256-GCM and versioned keys, and a broken connection is flagged for reconnect.</p>
+  </div>
+  <div class="card">
+   <h3>Save first, then call Microsoft</h3>
+   <p>The interview is stored before the Graph call. If Microsoft fails, the recruiter can retry or paste a link.</p>
+  </div>
+  <div class="card">
+   <h3>Notifications without an app review</h3>
+   <p>Hiring updates go to a channel the customer chooses, with candidate names hidden by default.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="careers" class="band"><div class="wrap">
+ <div class="head">
+  <h2>Career sites customers brand and host on their own domain, without a support ticket</h2>
+  <div>
+   <p>Each organisation gets a white-label career site: logo, colours, typography, a drag-and-drop section builder, two layouts, galleries and per-site SEO. Published jobs appear on it straight away.</p>
+   <p>Custom domains are self-serve. The backend stores the domain on the organisation, resolves an incoming domain to its tenant in one call, tracks certificate expiry, and builds every apply link from one function so job-board postings use the canonical URL.</p>
+  </div>
+ </div>
+ <p style="margin:0;font-weight:700">Domain verification states</p>
+ <div class="state" aria-label="pending, verifying, then active or failed"><span>Pending</span><i>→</i><span>Verifying</span><i>→</i><span class="on">Active</span><i>or</i><span>Failed, with retry limits</span></div>
+</div></section>
+
+<section id="practice" class="band"><div class="wrap">
+ <div class="head">
+  <h2>How I worked: rule-first, reviewed, and written down</h2>
+  <div><p>The architecture held up because the habits around it were boring and consistent.</p></div>
+ </div>
+ <div class="grid" id="practicec">
+  <div class="card">
+   <h3>Reviews with written fixes</h3>
+   <p>Module-by-module code reviews that gave every finding a severity, its impact and a concrete fix, then a rewrite spec for the module.</p>
+  </div>
+  <div class="card">
+   <h3>Rule path first</h3>
+   <p>Each AI feature had to return complete, valid results with AI switched off before the AI path was built on top.</p>
+  </div>
+  <div class="card">
+   <h3>Delivery hygiene</h3>
+   <p>GitHub Actions pipelines with test gates, secrets kept out of code, and a written branching strategy.</p>
+  </div>
+  <div class="card">
+   <h3>AI-assisted onboarding</h3>
+   <p>A programme that uses AI for codebase questions and supervised edits so new developers ship sooner, with a senior still reviewing every PR. I mentored three associate developers.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="earlier" class="band red"><div class="wrap">
+ <div class="head">
+  <h2>Before Talentnix: iAgility and AgileBrains, built line by line</h2>
+  <div>
+   <p>From 2022 to early 2024, as a backend software engineer at MicroAgility, I owned the backends of two hiring and consultancy products. iAgility is MicroAgility's on-demand consulting platform, matching businesses with consultants in financial services and IT. AgileBrains is a developer hiring and software outsourcing service.</p>
+   <p>I wrote both backends by hand, before AI coding tools were part of my work.</p>
+  </div>
+ </div>
+ <ol class="steps">
+  <li><b>MEAN microservices</b>Express.js services and GraphQL APIs for each product's hiring flow</li>
+  <li><b>Data</b>MongoDB as the main store, Google Cloud Storage for files</li>
+  <li><b>Real time</b>WebSocket notifications and Postal email</li>
+  <li><b>99.9% uptime</b>while running zero-downtime schema migrations on live multi-tenant databases</li>
+  <li><b>About 40% faster</b>data retrieval after refactoring REST and GraphQL services, plus automated new-tenant deployment</li>
+ </ol>
+ <p class="mute" style="margin-top:18px">Much of the multi-tenant and email thinking in Talentnix started here.</p>
+</div></section>
+
+<section id="lessons" class="band"><div class="wrap">
+ <div class="head">
+  <h2>What I'd carry into the next system</h2>
+  <div><p>Three lessons I would apply on day one anywhere.</p></div>
+ </div>
+ <div class="grid" id="lessonc">
+  <div class="card">
+   <h3>Write the boring path first</h3>
+   <p>A system that works with AI turned off is easier to test, cheaper to run, and calmer during an outage.</p>
+  </div>
+  <div class="card">
+   <h3>Put the tenant in the type system</h3>
+   <p>If a data call cannot compile without a tenant ID, isolation stops relying on memory and review.</p>
+  </div>
+  <div class="card">
+   <h3>Design integrations per customer</h3>
+   <p>Plan for each customer bringing its own Microsoft, email or job-board account from the start; retrofitting it is painful.</p>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+ <p style="font-size:16px;color:var(--ink);font-weight:700"><a href="/case1">Next: Designing for AI failure, part 1 →</a></p>
+ <p>Jawad Ul Hadi · Lead Backend Developer, Islamabad · <a href="/">Portfolio home</a> · <a href="/resume.pdf">Résumé</a> · <a href="https://github.com/JawadulHadi">github.com/JawadulHadi</a></p>
+ <p>Written from my own working notes. Client names, pricing, costs, internal systems and unreleased plans are left out on purpose.</p>
+</div></footer>
+
+<footer class="jfoot">
+          <div class="jfoot-inner">
+            <span>© 2026 Jawad Ul Hadi · Lead Backend Developer · <a href="/classic">Classic view</a></span>
+            <span class="jfoot-quote">“The best code is never rewritten, because it is flexible enough to evolve with the business.”</span>
+          </div>
+        </footer>
+</body>
+</html>
