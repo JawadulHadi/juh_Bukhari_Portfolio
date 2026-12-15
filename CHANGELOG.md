@@ -23,6 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Home page: new black-on-red design with the new portrait, consultant timeline, four product cards, case study and résumé links, and a credentials section whose totals come from `certs.js`. The previous home page, with "Ask Jawad" and the diagrams, moves to `/classic`.
 - Credentials: 44 more verified credentials added from the full list (Microsoft Learning modules, newer Claude Academy courses and one Credly badge), for 118 in all. Totals on the home page, `/credentials` and "Ask Jawad" now say 118.
 
 - Experience now shows the part-time consulting role at MicroAgility (Aug 2026 – Present) and ends the full-time Lead Backend Developer role in Aug 2026, in the experience section, both career diagrams, the Ask Jawad facts and `resume.pdf`. The internal ATS line now names it as the Talentnix ATS backend. Selected work describes the Talentnix ATS in full, the HRMS work added since Aug 2026, and the hand-written iAgility and AgileBrains backends. The APAC Management System card now matches its LinkedIn project entry, and nine IBM SkillsBuild badges show their real 2024 issue dates (they read 2026).

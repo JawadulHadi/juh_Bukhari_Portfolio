@@ -99,6 +99,9 @@ app.get("/favicon.svg", (req, res) =>
 app.get("/", (req, res) =>
   res.sendFile(path.join(__dirname, "lib/public/index.html")),
 );
+app.get("/classic", (req, res) =>
+  res.sendFile(path.join(__dirname, "lib/public/classic.html")),
+);
 app.get("/credentials", (req, res) =>
   res.sendFile(path.join(__dirname, "lib/public/credentials.html")),
 );
