@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="en" data-theme-lock="red"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jawad Ul Hadi · Lead Backend Developer</title>
@@ -76,7 +76,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 @media(max-width:900px){.hero-sub{margin-inline:auto}}
 .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.hero-actions{justify-content:center}}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:600;transition:all .25s;cursor:pointer;border:0}
+.btn{font-family:inherit;display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:600;transition:all .25s;cursor:pointer;border:0}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover{background:#d1303e;transform:translateY(-1px);box-shadow:0 8px 24px rgba(230,57,70,.25)}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
@@ -173,6 +173,8 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .qeloma-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-top:40px;margin-bottom:20px;font-weight:600}
 .qeloma-label::before{content:'';width:24px;height:1px;background:var(--accent)}
 </style>
+<script src="/theme.js"></script>
+<script src="/support.js"></script>
 </head>
 <body>
 
@@ -561,7 +563,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
       <a href="https://gravatar.com/juhbukhari" target="_blank" rel="noopener" class="btn btn-primary">Contact me on Gravatar ↗</a>
       <a href="https://linkedin.com/in/jawad-ul-hadi" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
       <a href="https://github.com/JawadulHadi" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
-      <a href="/classic" class="btn btn-ghost">Ask my AI agent</a>
+      <button type="button" class="btn btn-ghost" onclick="var b=document.querySelector('[aria-label^=&quot;Open Jawad&quot;]');if(b)b.click();else location.href='/classic'">Ask my AI agent</button>
     </div>
   </div>
 </section>
@@ -611,5 +613,13 @@ window.addEventListener('scroll', () => {
 </script>
 
 
+<x-dc>
+  <div><dc-import name="Agent" hint-size="0px,0px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+  class Component extends DCLogic {
+    renderVals() { return {}; }
+  }
+</script>
 </body>
 </html>
