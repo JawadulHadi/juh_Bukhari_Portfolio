@@ -15,9 +15,9 @@
 <style>
 :root{color-scheme:dark;--red:#e63946;--red2:#a91c15;--blk:#0b0b0b;--blk2:#161616;--line:#2c2c2c;--ink:#f3efe9;--mute:#b3aca4;--dim:#857e77}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--blk);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--blk);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
@@ -46,12 +46,12 @@ code{overflow-wrap:anywhere}
 .dia text{font-family:"DM Sans",system-ui,sans-serif}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--blk);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;white-space:nowrap}
-nav a{flex:none;padding:13px 12px;min-height:44px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;border-bottom:2px solid transparent}
-nav a:hover{color:var(--ink);border-bottom-color:var(--red)}
-nav a.home{color:var(--ink);font-weight:700}
-@media(max-width:900px){nav{position:static}}
+nav[aria-label="Sections"]{position:sticky;top:64px;z-index:5;background:var(--blk);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav[aria-label="Sections"] .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav[aria-label="Sections"] a{flex:none;padding:13px 12px;min-height:44px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;border-bottom:2px solid transparent}
+nav[aria-label="Sections"] a:hover{color:var(--ink);border-bottom-color:var(--red)}
+nav[aria-label="Sections"] a.home{color:var(--ink);font-weight:700}
+@media(max-width:900px){nav[aria-label="Sections"]{position:static}}
 /* sections */
 section+section{border-top:1px solid var(--line)}
 .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);margin-bottom:28px}
@@ -89,8 +89,24 @@ footer{font-size:14px;color:var(--mute)}
 footer p{max-width:90ch}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+<style id="juh-site-chrome">
+.jnav{position:sticky;top:0;z-index:100;background:rgba(6,6,6,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #1a1a1a;font-family:Inter,system-ui,sans-serif}
+.jnav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.jnav-logo{font-weight:800;font-size:18px;letter-spacing:-.5px;color:#f0f0f0;text-decoration:none}
+.jnav-logo span{color:#e63946}
+.jnav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.jnav-links a{font-size:13px;font-weight:500;color:#888;text-decoration:none;transition:color .2s;text-transform:uppercase;letter-spacing:.5px}
+.jnav-links a:hover,.jnav-links a[aria-current="page"]{color:#e63946}
+@media(max-width:768px){.jnav{position:relative}.jnav-inner{height:auto;padding-block:12px;flex-wrap:wrap;gap:8px 20px}.jnav-links{flex-wrap:wrap;gap:6px 16px}}
+.jfoot{border-top:1px solid #1a1a1a;padding:24px 0;font-family:Inter,system-ui,sans-serif}
+.jfoot-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:#888}
+.jfoot-inner a{color:inherit;text-decoration:underline}
+.jfoot-quote{font-style:italic;opacity:.6}
+</style>
 </head>
 <body>
+<nav class="jnav" aria-label="Primary"><div class="jnav-inner"><a href="/" class="jnav-logo">JUH<span>.</span></a><ul class="jnav-links"><li><a href="/#experience">Experience</a></li><li><a href="/#work">Work</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#stack">Stack</a></li><li><a href="/talentnix">Case study</a></li><li><a href="/credentials">Credentials</a></li><li><a href="/#services">Services</a></li><li><a href="/#contact">Contact</a></li></ul></div></nav>
 
 <header class="band red hero">
  <div class="wrap">
@@ -422,5 +438,11 @@ footer p{max-width:90ch}
  <p>Written from my own working notes. Client names, pricing, costs, internal systems and unreleased plans are left out on purpose.</p>
 </div></footer>
 
+<footer class="jfoot">
+          <div class="jfoot-inner">
+            <span>© 2026 Jawad Ul Hadi · Lead Backend Developer · <a href="/classic">Classic view</a></span>
+            <span class="jfoot-quote">“The best code is never rewritten, because it is flexible enough to evolve with the business.”</span>
+          </div>
+        </footer>
 </body>
 </html>
