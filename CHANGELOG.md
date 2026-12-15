@@ -24,6 +24,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- One title everywhere: "Lead Backend Developer", matching the résumé (home page, `/classic`, case studies, "Ask Jawad"). iAgility and AgileBrains cards say "Backend Software Engineer".
+- Case studies are one series: Talentnix (1) → Designing for AI failure, part 1 (2) → part 2 (3), with a step bar on each page. "Case study" in every nav and `/case-study` now go to `/talentnix`.
+- `/credentials` waffle: issuers ordered largest first in both the squares and the legend, column count picked from the total so the grid fills evenly, a distinct colour for every issuer, tap or click to pin an issuer, a shorter entry animation that respects reduced motion, and issuer names on hover.
+- `server.js`: every HTML page is read once at startup instead of on each request.
 - Home page: new black-on-red design with the new portrait, consultant timeline, four product cards, case study and résumé links, and a credentials section whose totals come from `certs.js`. The previous home page, with "Ask Jawad" and the diagrams, moves to `/classic`.
 - Credentials: 44 more verified credentials added from the full list (Microsoft Learning modules, newer Claude Academy courses and one Credly badge), for 118 in all. Totals on the home page, `/credentials` and "Ask Jawad" now say 118.
 

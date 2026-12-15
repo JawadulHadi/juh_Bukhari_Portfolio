@@ -875,6 +875,7 @@
     Coursera: "var(--c-magenta, #cc2f86)",
     "Cognitive Class": "var(--c-rose,    #db2777)",
     Udemy: "var(--c-sand,    #92400e)",
+    "Gemini Gear": "var(--c-violet,  #6b47ee)",
   };
 
   window.JUH_CERT_HIGHLIGHTS = [
