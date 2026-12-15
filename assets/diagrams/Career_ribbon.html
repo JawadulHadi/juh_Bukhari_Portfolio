@@ -215,17 +215,25 @@
     <script>
       (() => {
         const x = {
+          cons: { short: "Consultant", color: "var(--c-coral)" },
           lead: { short: "Backend Lead", color: "var(--c-blue)" },
           bse: { short: "Backend SE", color: "var(--c-teal)" },
           mi: { short: "Market Icon", color: "var(--c-amber)" },
         };
         const E = [
           {
+            id: "cons",
+            title: "Lead Backend Developer (Consultant)",
+            employer: "MicroAgility Services (Pvt) Ltd.",
+            start: [2026, 7],
+            end: null,
+          },
+          {
             id: "lead",
-            title: "Backend Lead Engineer",
+            title: "Lead Backend Developer",
             employer: "MicroAgility Services (Pvt) Ltd.",
             start: [2024, 0],
-            end: null,
+            end: [2026, 7],
           },
           {
             id: "bse",
