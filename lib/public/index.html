@@ -52,7 +52,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 [data-reveal].visible{opacity:1;transform:translateY(0)}
 
 /* ── NAV ── */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:100;
   background:rgba(6,6,6,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
 .nav-inner{max-width:var(--max-w);margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
 .nav-logo{font-weight:800;font-size:18px;letter-spacing:-.5px}
@@ -76,11 +76,11 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 @media(max-width:900px){.hero-sub{margin-inline:auto}}
 .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.hero-actions{justify-content:center}}
-.btn{font-family:inherit;display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:600;transition:all .25s;cursor:pointer;border:0}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:#d1303e;transform:translateY(-1px);box-shadow:0 8px 24px rgba(230,57,70,.25)}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hbtn{font-family:inherit;display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:600;transition:all .25s;cursor:pointer;border:0}
+.hbtn-primary{background:var(--accent);color:#fff}
+.hbtn-primary:hover{background:#d1303e;transform:translateY(-1px);box-shadow:0 8px 24px rgba(230,57,70,.25)}
+.hbtn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.hbtn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 
 .hero-portrait{position:relative}
 .hero-portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;
@@ -172,6 +172,11 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 /* ── Qeloma label ── */
 .qeloma-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-top:40px;margin-bottom:20px;font-weight:600}
 .qeloma-label::before{content:'';width:24px;height:1px;background:var(--accent)}
+
+/* Keep the agent widget's design-system stylesheet from restyling this page */
+html body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;margin:0}
+html a{color:inherit;text-decoration:none}
+html :is(h1,h2,h3,h4,h5,h6){font-family:inherit;line-height:inherit;letter-spacing:inherit;font-weight:700;margin:0}
 </style>
 <script src="/theme.js"></script>
 <script src="/support.js"></script>
@@ -182,7 +187,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 <div class="glow-orb"></div>
 
 <!-- NAV -->
-<nav class="nav">
+<nav class="site-nav">
   <div class="nav-inner">
     <a href="#" class="nav-logo">JUH<span>.</span></a>
     <ul class="nav-links">
@@ -207,9 +212,9 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
         <h1 data-reveal="">Jawad<br>Ul <span class="accent">Hadi</span></h1>
         <p class="hero-sub" data-reveal="">Lead backend developer building resilient multi-tenant SaaS platforms, AI gateways and high-performance APIs. Since August 2026 I consult part-time for MicroAgility APAC, and I am looking for my next full-time role.</p>
         <div class="hero-actions" data-reveal="">
-          <a href="https://gravatar.com/juhbukhari" target="_blank" rel="noopener" class="btn btn-primary">Contact me →</a>
-          <a href="#work" class="btn btn-ghost">View work</a>
-          <a href="/resume.pdf" class="btn btn-ghost">Résumé</a>
+          <a href="https://gravatar.com/juhbukhari" target="_blank" rel="noopener" class="hbtn hbtn-primary">Contact me →</a>
+          <a href="#work" class="hbtn hbtn-ghost">View work</a>
+          <a href="/resume.pdf" class="hbtn hbtn-ghost">Résumé</a>
         </div>
       </div>
       <div class="hero-portrait" data-reveal="">
@@ -560,10 +565,10 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
     <h2>Let's build something <span style="color:var(--accent)">resilient</span> together.</h2>
     <p>Open to Backend Lead, Solutions Architecture and AI Platform roles — remote from Islamabad with hours aligned to EST/PST, hybrid, on-site, or relocating with support.</p>
     <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-      <a href="https://gravatar.com/juhbukhari" target="_blank" rel="noopener" class="btn btn-primary">Contact me on Gravatar ↗</a>
-      <a href="https://linkedin.com/in/jawad-ul-hadi" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
-      <a href="https://github.com/JawadulHadi" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
-      <button type="button" class="btn btn-ghost" onclick="var b=document.querySelector('[aria-label^=&quot;Open Jawad&quot;]');if(b)b.click();else location.href='/classic'">Ask my AI agent</button>
+      <a href="https://gravatar.com/juhbukhari" target="_blank" rel="noopener" class="hbtn hbtn-primary">Contact me on Gravatar ↗</a>
+      <a href="https://linkedin.com/in/jawad-ul-hadi" target="_blank" rel="noopener" class="hbtn hbtn-ghost">LinkedIn ↗</a>
+      <a href="https://github.com/JawadulHadi" target="_blank" rel="noopener" class="hbtn hbtn-ghost">GitHub ↗</a>
+      <button type="button" class="hbtn hbtn-ghost" onclick="var b=document.querySelector('[aria-label^=&quot;Open Jawad&quot;]');if(b)b.click();else location.href='/classic'">Ask my AI agent</button>
     </div>
   </div>
 </section>
