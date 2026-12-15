@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import agent from "./api/_agent.js";
@@ -99,14 +100,18 @@ app.get("/favicon.svg", (req, res) =>
 app.get("/", (req, res) =>
   res.sendFile(path.join(__dirname, "lib/public/index.html")),
 );
-app.get("/classic", (req, res) =>
-  res.sendFile(path.join(__dirname, "lib/public/classic.html")),
+// Read once at startup, so these handlers do no file-system work per request.
+// Paths stay literal for Vercel's file tracing.
+const CLASSIC_HTML = fs.readFileSync(
+  path.join(__dirname, "lib/public/classic.html"),
 );
+const TALENTNIX_HTML = fs.readFileSync(
+  path.join(__dirname, "lib/cases/talentnix.html"),
+);
+app.get("/classic", (req, res) => res.type("html").send(CLASSIC_HTML));
+app.get("/talentnix", (req, res) => res.type("html").send(TALENTNIX_HTML));
 app.get("/credentials", (req, res) =>
   res.sendFile(path.join(__dirname, "lib/public/credentials.html")),
-);
-app.get("/talentnix", (req, res) =>
-  res.sendFile(path.join(__dirname, "lib/cases/talentnix.html")),
 );
 app.get("/case1", (req, res) =>
   res.sendFile(path.join(__dirname, "lib/cases/case1.html")),
