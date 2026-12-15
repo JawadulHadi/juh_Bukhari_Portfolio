@@ -48,8 +48,11 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 @keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,60px)}}
 
 /* ── Scroll reveal ── */
-[data-reveal]{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
-[data-reveal].visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:no-preference){
+  .reveal-ready [data-reveal]{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--reveal-delay,0ms)}
+  .reveal-ready [data-reveal]:not(.visible):not(:focus-within){opacity:0;transform:translateY(32px)}
+  .reveal-ready [data-reveal]:focus-within{transition:none}
+}
 
 /* ── NAV ── */
 .site-nav{position:fixed;top:0;left:0;right:0;z-index:100;
@@ -60,7 +63,11 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .nav-links{display:flex;gap:28px;list-style:none}
 .nav-links a{font-size:13px;font-weight:500;color:var(--muted);transition:color .2s;text-transform:uppercase;letter-spacing:.5px}
 .nav-links a:hover{color:var(--accent)}
-@media(max-width:768px){.nav-links{display:none}}
+@media(max-width:768px){
+  .site-nav{position:relative}
+  .nav-inner{height:auto;padding-block:12px;flex-wrap:wrap;gap:8px 20px}
+  .nav-links{flex-wrap:wrap;gap:6px 16px}
+}
 
 /* ── HERO ── */
 .hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px}
@@ -77,8 +84,8 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.hero-actions{justify-content:center}}
 .hbtn{font-family:inherit;display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:600;transition:all .25s;cursor:pointer;border:0}
-.hbtn-primary{background:var(--accent);color:#fff}
-.hbtn-primary:hover{background:#d1303e;transform:translateY(-1px);box-shadow:0 8px 24px rgba(230,57,70,.25)}
+.hbtn-primary{background:#c82635;color:#fff}
+.hbtn-primary:hover{background:#b42130;transform:translateY(-1px);box-shadow:0 8px 24px rgba(230,57,70,.25)}
 .hbtn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
 .hbtn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 
@@ -131,7 +138,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .work-card-role{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);font-weight:600;margin-bottom:8px}
 .work-card h3{font-size:20px;font-weight:700;margin-bottom:10px;line-height:1.3}
 .work-card p{font-size:13px;color:var(--muted);line-height:1.7}
-.work-card-stack{font-family:var(--mono);font-size:11px;color:rgba(230,57,70,.7);margin-top:14px}
+.work-card-stack{font-family:var(--mono);font-size:11px;color:#ff7882;margin-top:14px}
 
 /* ── PROJECTS ── */
 .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
@@ -145,7 +152,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .project-link{font-size:12px;color:var(--accent);margin-top:12px;font-weight:500}
 
 /* ── STACK ── */
-.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
 .stack-card{padding:28px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
 .stack-card h3{font-size:14px;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);font-weight:600;margin-bottom:12px}
 .stack-card p{font-size:14px;color:var(--muted);line-height:1.7}
@@ -167,7 +174,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 /* ── FOOTER ── */
 .footer{border-top:1px solid var(--border);padding:24px 0}
 .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
-.footer-quote{font-style:italic;opacity:.6}
+.footer-quote{font-style:italic;color:#aaa}
 
 /* ── Qeloma label ── */
 .qeloma-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-top:40px;margin-bottom:20px;font-weight:600}
@@ -179,6 +186,12 @@ html a{color:inherit;text-decoration:none}
 html:root,html body{height:auto}
 html #dc-root,html #dc-root>.sc-host{height:0}
 html :is(h1,h2,h3,h4,h5,h6){font-family:inherit;line-height:inherit;letter-spacing:inherit;font-weight:700;margin:0}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .glow-orb,.hero-tag::before,.site-nav,[data-reveal]{animation:none}
+  .nav-links a,[data-reveal]{transition:none}
+  [data-reveal],[data-reveal]:hover{opacity:1;transform:none}
+}
 </style>
 <script src="/theme.js"></script>
 <script src="/support.js"></script>
@@ -240,7 +253,7 @@ html :is(h1,h2,h3,h4,h5,h6){font-family:inherit;line-height:inherit;letter-spaci
       </div>
       <div class="stat" data-reveal="">
         <div class="stat-value">Zero</div>
-        <div class="stat-label">AI Failures</div>
+        <div class="stat-label">AI failures during live LLM outages</div>
       </div>
       <div class="stat" data-reveal="">
         <div class="stat-value">60%</div>
@@ -570,7 +583,7 @@ html :is(h1,h2,h3,h4,h5,h6){font-family:inherit;line-height:inherit;letter-spaci
       <a href="https://gravatar.com/juhbukhari" target="_blank" rel="noopener" class="hbtn hbtn-primary">Contact me on Gravatar ↗</a>
       <a href="https://linkedin.com/in/jawad-ul-hadi" target="_blank" rel="noopener" class="hbtn hbtn-ghost">LinkedIn ↗</a>
       <a href="https://github.com/JawadulHadi" target="_blank" rel="noopener" class="hbtn hbtn-ghost">GitHub ↗</a>
-      <button type="button" class="hbtn hbtn-ghost" onclick="var b=document.querySelector('[aria-label^=&quot;Open Jawad&quot;]');if(b)b.click();else location.href='/classic'">Ask my AI agent</button>
+      <a href="/classic?openAgent=1#contact" class="hbtn hbtn-ghost" id="ask-agent">Ask my AI agent</a>
     </div>
   </div>
 </section>
@@ -594,16 +607,33 @@ html :is(h1,h2,h3,h4,h5,h6){font-family:inherit;line-height:inherit;letter-spaci
     iss.map(function (x) { return x[0] + ' ' + x[1]; }).join(' · ');
 })();
 
-// Scroll reveal
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
-}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
-
-// Stagger children
-document.querySelectorAll('[data-reveal]').forEach((el, i) => {
-  el.style.transitionDelay = `${(i % 6) * 80}ms`;
+// Use the agent on this page if it has mounted; the link opens it on Classic otherwise.
+document.getElementById('ask-agent').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const launcher = document.querySelector('[aria-label^="Open Jawad"]');
+  if (!launcher) return;
+  event.preventDefault();
+  launcher.click();
 });
+
+// Reveal content is visible unless the observer can track every element.
+let obs;
+try {
+  obs = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add('visible');
+      obs.unobserve(target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+    el.style.setProperty('--reveal-delay', `${(i % 6) * 80}ms`);
+    obs.observe(el);
+  });
+  document.documentElement.classList.add('reveal-ready');
+} catch {
+  obs?.disconnect();
+}
 
 // Active nav link
 const sections = document.querySelectorAll('section[id]');

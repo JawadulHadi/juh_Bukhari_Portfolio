@@ -27,7 +27,7 @@ h3{font-size:19px;font-weight:700;line-height:1.25}
 p{margin:0 0 14px;max-width:68ch}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.red{background:var(--red);color:var(--blk)}
+.red{background:#fa6058;color:var(--blk)}
 .red a{color:var(--blk)}
 .red .mute{color:#3a0b08}
 .mute{color:var(--mute)}
@@ -89,7 +89,6 @@ footer{font-size:14px;color:var(--mute)}
 footer p{max-width:90ch}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
@@ -168,7 +167,38 @@ footer p{max-width:90ch}
    <p class="mute">Stack: NestJS 11, TypeScript 5 in strict mode, Node.js, MongoDB with Mongoose, MeiliSearch, BullMQ on Redis, Google Cloud Storage, Postal, n8n, Angular on the frontend.</p>
   </div>
  </div>
- <div class="grid" id="decisions"></div>
+ <div class="grid" id="decisions">
+  <div class="card">
+   <h3>Tenant isolation by construction</h3>
+   <p>The tenant ID is part of the token, the request context and the type of every data call.</p>
+   <p class="why">Why: in a shared SaaS, one missed filter is a breach, so it can't depend on reviewers noticing.</p>
+  </div>
+  <div class="card">
+   <h3>AI as a utility, not the backbone</h3>
+   <p>Rules handle the bounded recruiting tasks first; AI covers the cases rules can't.</p>
+   <p class="why">Why: the hiring loop must keep running during a provider outage.</p>
+  </div>
+  <div class="card">
+   <h3>One AI gateway for every provider</h3>
+   <p>Features call one service. Providers sit behind it in a priority list with automatic failover.</p>
+   <p class="why">Why: it cut AI integration code by about 60% and made switching models a config change.</p>
+  </div>
+  <div class="card">
+   <h3>Async spine for heavy work</h3>
+   <p>Parsing, scoring, embeddings, email and webhooks run in BullMQ workers.</p>
+   <p class="why">Why: user requests answer quickly while thousands of jobs run behind them.</p>
+  </div>
+  <div class="card">
+   <h3>Self-hosted email with an inbox</h3>
+   <p>Postal sends under the recruiter's name, and replies thread into a shared inbox.</p>
+   <p class="why">Why: recruiting is a conversation, and candidates answer people, not no-reply addresses.</p>
+  </div>
+  <div class="card">
+   <h3>Integrations that can fail safely</h3>
+   <p>Microsoft 365, n8n and WhatsApp switch themselves off when not configured, and never block the core action.</p>
+   <p class="why">Why: an interview record should never be lost because a third party returned an error.</p>
+  </div>
+ </div>
 </div></section>
 
 <section id="tenancy" class="band"><div class="wrap">
@@ -181,9 +211,9 @@ footer p{max-width:90ch}
  </div>
  <ol class="steps" aria-label="Request lifecycle">
   <li><b>Logging</b>middleware records the request</li>
+  <li><b>JWT guard</b>public routes opt out explicitly</li>
   <li><b>Tenant interceptor</b>attaches the organisation context</li>
   <li><b>Validation</b>DTOs checked with class-validator</li>
-  <li><b>JWT guard</b>public routes opt out explicitly</li>
   <li><b>Roles and permissions</b>company and per-position roles</li>
   <li><b>Service and repository</b>queries always carry the tenant</li>
   <li><b>Response envelope</b>one success and error shape</li>
@@ -200,7 +230,38 @@ footer p{max-width:90ch}
  </div>
  <div class="scroll"><table class="stack">
   <thead><tr><th>Feature</th><th>What the AI does</th><th>What happens if the AI fails</th><th>Status</th></tr></thead>
-  <tbody id="feat"></tbody>
+  <tbody id="feat">
+   <tr>
+    <td data-l="Feature">Resume parsing</td>
+    <td data-l="What the AI does">Extracts contact details, history, skills and education into a strict JSON schema</td>
+    <td data-l="What happens if the AI fails">Regex and section-anchor parser; PDF, Word and OCR extraction</td>
+    <td data-l="Status"><span class="chip">Live</span></td>
+   </tr>
+   <tr>
+    <td data-l="Feature">Match evaluation</td>
+    <td data-l="What the AI does">Explains a candidate's fit across skills, experience, education and location</td>
+    <td data-l="What happens if the AI fails">The deterministic score stands on its own</td>
+    <td data-l="Status"><span class="chip">Live</span></td>
+   </tr>
+   <tr>
+    <td data-l="Feature">Recruiting assistant</td>
+    <td data-l="What the AI does">Chat scoped to one job or candidate, with tool calls to real services and saved sessions</td>
+    <td data-l="What happens if the AI fails">Shows the top matching records directly, without generated text</td>
+    <td data-l="Status"><span class="chip">Live</span></td>
+   </tr>
+   <tr>
+    <td data-l="Feature">Interview questions</td>
+    <td data-l="What the AI does">Role-aware technical, behavioural and gap-focused questions</td>
+    <td data-l="What happens if the AI fails">Curated question bank by role</td>
+    <td data-l="Status"><span class="chip built">Built</span></td>
+   </tr>
+   <tr>
+    <td data-l="Feature">Hiring verdict</td>
+    <td data-l="What the AI does">Advance, hold or pass, with the evidence it used</td>
+    <td data-l="What happens if the AI fails">Score-threshold recommendation matrix</td>
+    <td data-l="Status"><span class="chip built">Built</span></td>
+   </tr>
+  </tbody>
  </table></div>
  <p class="mute" style="margin-top:16px">Scores themselves come from a deterministic scorer (skills, experience, education and location). The AI writes the explanation beside the score, so a recruiter sees why, and no ranking depends on model output.</p>
 </div></section>
@@ -258,7 +319,24 @@ footer p{max-width:90ch}
    <p>For the multi-tenant product I designed the next step: each customer connects its own Microsoft 365 tenant, never a shared one, and each recruiter connects their own mailbox. That gives real invites and RSVPs with the least access.</p>
   </div>
  </div>
- <div class="grid" id="m365c"></div>
+ <div class="grid" id="m365c">
+  <div class="card">
+   <h3>Per-recruiter connection</h3>
+   <p>OAuth with PKCE and a signed, short-lived state. The callback trusts only that state to pick the tenant.</p>
+  </div>
+  <div class="card">
+   <h3>Tokens kept safe</h3>
+   <p>Refresh tokens are encrypted at rest with AES-256-GCM and versioned keys, and a broken connection is flagged for reconnect.</p>
+  </div>
+  <div class="card">
+   <h3>Save first, then call Microsoft</h3>
+   <p>The interview is stored before the Graph call. If Microsoft fails, the recruiter can retry or paste a link.</p>
+  </div>
+  <div class="card">
+   <h3>Notifications without an app review</h3>
+   <p>Hiring updates go to a channel the customer chooses, with candidate names hidden by default.</p>
+  </div>
+ </div>
 </div></section>
 
 <section id="careers" class="band"><div class="wrap">
@@ -278,7 +356,24 @@ footer p{max-width:90ch}
   <h2>How I worked: rule-first, reviewed, and written down</h2>
   <div><p>The architecture held up because the habits around it were boring and consistent.</p></div>
  </div>
- <div class="grid" id="practicec"></div>
+ <div class="grid" id="practicec">
+  <div class="card">
+   <h3>Reviews with written fixes</h3>
+   <p>Module-by-module code reviews that gave every finding a severity, its impact and a concrete fix, then a rewrite spec for the module.</p>
+  </div>
+  <div class="card">
+   <h3>Rule path first</h3>
+   <p>Each AI feature had to return complete, valid results with AI switched off before the AI path was built on top.</p>
+  </div>
+  <div class="card">
+   <h3>Delivery hygiene</h3>
+   <p>GitHub Actions pipelines with test gates, secrets kept out of code, and a written branching strategy.</p>
+  </div>
+  <div class="card">
+   <h3>AI-assisted onboarding</h3>
+   <p>A programme that uses AI for codebase questions and supervised edits so new developers ship sooner, with a senior still reviewing every PR. I mentored three associate developers.</p>
+  </div>
+ </div>
 </div></section>
 
 <section id="earlier" class="band red"><div class="wrap">
@@ -304,7 +399,20 @@ footer p{max-width:90ch}
   <h2>What I'd carry into the next system</h2>
   <div><p>Three lessons I would apply on day one anywhere.</p></div>
  </div>
- <div class="grid" id="lessonc"></div>
+ <div class="grid" id="lessonc">
+  <div class="card">
+   <h3>Write the boring path first</h3>
+   <p>A system that works with AI turned off is easier to test, cheaper to run, and calmer during an outage.</p>
+  </div>
+  <div class="card">
+   <h3>Put the tenant in the type system</h3>
+   <p>If a data call cannot compile without a tenant ID, isolation stops relying on memory and review.</p>
+  </div>
+  <div class="card">
+   <h3>Design integrations per customer</h3>
+   <p>Plan for each customer bringing its own Microsoft, email or job-board account from the start; retrofitting it is painful.</p>
+  </div>
+ </div>
 </div></section>
 </main>
 
@@ -314,49 +422,5 @@ footer p{max-width:90ch}
  <p>Written from my own working notes. Client names, pricing, costs, internal systems and unreleased plans are left out on purpose.</p>
 </div></footer>
 
-<script>
-{
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cards=(id,a)=>{document.getElementById(id).innerHTML=a.map(([h,p,w])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p>${w?`<p class="why">${esc(w)}</p>`:''}</div>`).join('')};
-
-cards('decisions',[
- ['Tenant isolation by construction','The tenant ID is part of the token, the request context and the type of every data call.','Why: in a shared SaaS, one missed filter is a breach, so it can\'t depend on reviewers noticing.'],
- ['AI as a utility, not the backbone','Rules handle the bounded recruiting tasks first; AI covers the cases rules can\'t.','Why: the hiring loop must keep running during a provider outage.'],
- ['One AI gateway for every provider','Features call one service. Providers sit behind it in a priority list with automatic failover.','Why: it cut AI integration code by about 60% and made switching models a config change.'],
- ['Async spine for heavy work','Parsing, scoring, embeddings, email and webhooks run in BullMQ workers.','Why: user requests answer quickly while thousands of jobs run behind them.'],
- ['Self-hosted email with an inbox','Postal sends under the recruiter\'s name, and replies thread into a shared inbox.','Why: recruiting is a conversation, and candidates answer people, not no-reply addresses.'],
- ['Integrations that can fail safely','Microsoft 365, n8n and WhatsApp switch themselves off when not configured, and never block the core action.','Why: an interview record should never be lost because a third party returned an error.']
-]);
-
-const feat=[
- ['Resume parsing','Extracts contact details, history, skills and education into a strict JSON schema','Regex and section-anchor parser; PDF, Word and OCR extraction','Live'],
- ['Match evaluation','Explains a candidate\'s fit across skills, experience, education and location','The deterministic score stands on its own','Live'],
- ['Recruiting assistant','Chat scoped to one job or candidate, with tool calls to real services and saved sessions','Shows the top matching records directly, without generated text','Live'],
- ['Interview questions','Role-aware technical, behavioural and gap-focused questions','Curated question bank by role','Built'],
- ['Hiring verdict','Advance, hold or pass, with the evidence it used','Score-threshold recommendation matrix','Built']
-];
-document.getElementById('feat').innerHTML=feat.map(([a,b,c,d])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td><td><span class="chip${d==='Built'?' built':''}">${esc(d)}</span></td></tr>`).join('');
-
-cards('m365c',[
- ['Per-recruiter connection','OAuth with PKCE and a signed, short-lived state. The callback trusts only that state to pick the tenant.'],
- ['Tokens kept safe','Refresh tokens are encrypted at rest with AES-256-GCM and versioned keys, and a broken connection is flagged for reconnect.'],
- ['Save first, then call Microsoft','The interview is stored before the Graph call. If Microsoft fails, the recruiter can retry or paste a link.'],
- ['Notifications without an app review','Hiring updates go to a channel the customer chooses, with candidate names hidden by default.']
-]);
-
-cards('practicec',[
- ['Reviews with written fixes','Module-by-module code reviews that gave every finding a severity, its impact and a concrete fix, then a rewrite spec for the module.'],
- ['Rule path first','Each AI feature had to return complete, valid results with AI switched off before the AI path was built on top.'],
- ['Delivery hygiene','GitHub Actions pipelines with test gates, secrets kept out of code, and a written branching strategy.'],
- ['AI-assisted onboarding','A programme that uses AI for codebase questions and supervised edits so new developers ship sooner, with a senior still reviewing every PR. I mentored three associate developers.']
-]);
-
-cards('lessonc',[
- ['Write the boring path first','A system that works with AI turned off is easier to test, cheaper to run, and calmer during an outage.'],
- ['Put the tenant in the type system','If a data call cannot compile without a tenant ID, isolation stops relying on memory and review.'],
- ['Design integrations per customer','Plan for each customer bringing its own Microsoft, email or job-board account from the start; retrofitting it is painful.']
-]);
-}
-</script>
 </body>
 </html>

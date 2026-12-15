@@ -366,6 +366,9 @@ class Component extends DCLogic {
     this.onOpen = () => this.setState({ open: true }, () => this.focus());
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('juh-agent-open', this.onOpen);
+    if (location.pathname === '/classic' && new URLSearchParams(location.search).get('openAgent') === '1') {
+      this.onOpen();
+    }
   }
   componentWillUnmount() {
     window.removeEventListener('keydown', this.onKey);
