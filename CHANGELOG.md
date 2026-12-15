@@ -23,7 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- Experience now shows the part-time consulting role at MicroAgility (Aug 2026 – Present) and ends the full-time Lead Backend Developer role in Aug 2026, in the experience section, both career diagrams, the Ask Jawad facts and `resume.pdf`. The internal ATS line now names it as the Talentnix ATS backend.
+- Experience now shows the part-time consulting role at MicroAgility (Aug 2026 – Present) and ends the full-time Lead Backend Developer role in Aug 2026, in the experience section, both career diagrams, the Ask Jawad facts and `resume.pdf`. The internal ATS line now names it as the Talentnix ATS backend. Selected work describes the Talentnix ATS in full, the HRMS work added since Aug 2026, and the hand-written iAgility and AgileBrains backends.
 - Credentials now come from the 10 Oct 2026 register: 75 unique (was 53), adding 20 Google Cloud Skills Boost badges and the full IBM and Microsoft Learning sets.
 - Metric copy matches the résumé exactly: "from 12s to under 2s (83%)", "cut AI integration complexity by 60%", "zero AI failures during live LLM outages", "no cross-tenant data exposure incidents to date". "99.9% uptime" is shown only with the Backend Software Engineer role; the home metric tile now shows the 60% gateway result instead.
 - Headline reads "Backend Lead / Architect"; role dates use en dashes ("Mar 2022 – Jan 2024"); British spelling (programme, modelled, centre).
