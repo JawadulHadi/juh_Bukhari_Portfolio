@@ -58,6 +58,7 @@ jobs:
         run: |
           code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:3000/api/agent \
             -H 'Content-Type: application/json' \
+            -H 'Origin: http://localhost:3000' \
             -d '{"messages":[{"role":"user","content":"hi"}]}')
           echo "POST /api/agent -> $code"
           [ "$code" = "503" ]
