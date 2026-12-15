@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--red:#d7261e;--red2:#a91c15;--blk:#0b0b0b;--blk2:#161616;--line:#2c2c2c;--ink:#f3efe9;--mute:#b3aca4;--dim:#857e77}
+:root{color-scheme:dark;--red:#e63946;--red2:#a91c15;--blk:#0b0b0b;--blk2:#161616;--line:#2c2c2c;--ink:#f3efe9;--mute:#b3aca4;--dim:#857e77}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -27,9 +27,9 @@ h3{font-size:19px;font-weight:700;line-height:1.25}
 p{margin:0 0 14px;max-width:68ch}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.red{background:#fa6058;color:var(--blk)}
+.red{background:var(--red);color:var(--blk)}
 .red a{color:var(--blk)}
-.red .mute{color:#3a0b08}
+.red .mute{color:#1e0605}
 .mute{color:var(--mute)}
 code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.86em}
 code{overflow-wrap:anywhere}
@@ -108,8 +108,8 @@ footer p{max-width:90ch}
   <figure class="dia scroll" style="margin:0" aria-label="Talentnix backend architecture diagram">
    <svg viewBox="0 0 720 470" role="img" aria-labelledby="dt">
     <title id="dt">Clients call a NestJS API that scopes every request to one tenant. Queued workers handle AI and email. Data sits in MongoDB, MeiliSearch, Redis and cloud storage. One AI gateway fronts several model providers with a rule-based floor.</title>
-    <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d7261e"/></marker></defs>
-    <g fill="none" stroke="#d7261e" stroke-width="2" marker-end="url(#ah)">
+    <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e63946"/></marker></defs>
+    <g fill="none" stroke="#e63946" stroke-width="2" marker-end="url(#ah)">
      <path d="M168 78H228"/><path d="M168 163H228"/><path d="M168 248H228"/>
      <path d="M492 112H546"/><path d="M492 182H546"/><path d="M492 252H546"/>
      <path d="M360 300V338"/>
@@ -128,7 +128,7 @@ footer p{max-width:90ch}
     <g fill="#b3aca4" font-size="12.5">
      <text x="28" y="94">Angular, roles, kanban</text><text x="28" y="179">white-label, own domain</text><text x="28" y="264">apply, email replies</text>
     </g>
-    <rect x="230" y="44" width="262" height="256" rx="6" fill="#d7261e"/>
+    <rect x="230" y="44" width="262" height="256" rx="6" fill="#e63946"/>
     <g fill="#0b0b0b">
      <text x="246" y="72" font-size="16" font-weight="800">NestJS API</text>
      <text x="246" y="92" font-size="12.5">tenant interceptor, JWT, roles, permissions</text>
@@ -140,7 +140,7 @@ footer p{max-width:90ch}
      <text x="258" y="128">Jobs, pipeline, scorecards</text><text x="258" y="170">Applicants and parsing</text><text x="258" y="212">Messaging, inbox, templates</text><text x="258" y="254">Queue workers</text>
     </g>
     <text x="258" y="273" fill="#b3aca4" font-size="12.5">parse, score, email, webhooks</text>
-    <rect x="236" y="340" width="248" height="112" rx="6" fill="#161616" stroke="#d7261e" stroke-width="2"/>
+    <rect x="236" y="340" width="248" height="112" rx="6" fill="#161616" stroke="#e63946" stroke-width="2"/>
     <text x="252" y="366" fill="#f3efe9" font-size="15" font-weight="800">Unified AI gateway</text>
     <text x="252" y="388" fill="#b3aca4" font-size="12.5">one contract for every feature</text>
     <text x="252" y="412" fill="#f3efe9" font-size="13">Gemini 2.5 Flash · OpenAI · Anthropic</text>
