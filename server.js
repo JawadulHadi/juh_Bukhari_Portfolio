@@ -105,6 +105,9 @@ app.get("/classic", (req, res) =>
 app.get("/credentials", (req, res) =>
   res.sendFile(path.join(__dirname, "lib/public/credentials.html")),
 );
+app.get("/talentnix", (req, res) =>
+  res.sendFile(path.join(__dirname, "lib/cases/talentnix.html")),
+);
 app.get("/case1", (req, res) =>
   res.sendFile(path.join(__dirname, "lib/cases/case1.html")),
 );
