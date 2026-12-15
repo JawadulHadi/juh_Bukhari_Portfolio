@@ -130,6 +130,24 @@
         "--font-mono": "'IBM Plex Mono',monospace",
       },
     },
+    red: {
+      label: "Red",
+      desc: "Red: the portfolio's black and red",
+      scheme: "dark",
+      vars: {
+        "--color-bg": "#060606",
+        "--color-surface": "#101010",
+        "--color-text": "#f0f0f0",
+        "--color-accent": "#e63946",
+        "--ink-accent": "#ff5c67",
+        "--muted": "#a3a3a3",
+        "--color-divider": "rgba(255,255,255,.10)",
+        "--page-grid": "none",
+        "--font-heading": "'DM Sans',system-ui,sans-serif",
+        "--font-body": "'DM Sans',system-ui,sans-serif",
+        "--font-mono": "'IBM Plex Mono',monospace",
+      },
+    },
   };
   var VARS = [
     "--color-bg",
@@ -159,7 +177,17 @@
   ];
   var current = null;
 
+  // A page can pin its theme with <html data-theme-lock="red">. The picker is
+  // hidden there and a saved choice from another page doesn't apply.
+  var LOCK = document.documentElement.getAttribute("data-theme-lock");
+  if (!THEMES[LOCK]) LOCK = null;
+  if (LOCK) {
+    var lockCss = document.createElement("style");
+    lockCss.textContent = 'html[data-theme-lock] [role="radiogroup"][aria-label="Theme"]{display:none!important}';
+    document.head.appendChild(lockCss);
+  }
   function saved() {
+    if (LOCK) return LOCK;
     try {
       var s = localStorage.getItem(KEY);
       if (THEMES[s]) return s;
@@ -172,6 +200,7 @@
     }
   }
   function apply(k) {
+    if (LOCK) k = LOCK;
     if (!THEMES[k]) k = DEFAULT;
     current = k;
     var t = THEMES[k],
@@ -363,6 +392,7 @@
     })();
   }
   function set(k) {
+    if (LOCK) return apply(LOCK);
     try {
       localStorage.setItem(KEY, k);
       localStorage.setItem(MIGRATION_KEY, k);

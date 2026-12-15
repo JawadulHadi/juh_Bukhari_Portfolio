@@ -24,6 +24,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Credentials and both "Designing for AI failure" pages now use the black-and-red design of the home page, with the theme picker removed there. The animated diagrams use a black background and say "Lead Backend Developer". Cognitive Class has its own colour in the credentials chart.
+
 - One title everywhere: "Lead Backend Developer", matching the résumé (home page, `/classic`, case studies, "Ask Jawad"). iAgility and AgileBrains cards say "Backend Software Engineer".
 - Case studies are one series: Talentnix (1) → Designing for AI failure, part 1 (2) → part 2 (3), with a step bar on each page. "Case study" in every nav and `/case-study` now go to `/talentnix`.
 - `/credentials` waffle: issuers ordered largest first in both the squares and the legend, column count picked from the total so the grid fills evenly, a distinct colour for every issuer, tap or click to pin an issuer, a shorter entry animation that respects reduced motion, and issuer names on hover.

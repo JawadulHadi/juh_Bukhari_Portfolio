@@ -32,12 +32,12 @@
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0a0f1e;
-          --surface: #111930;
-          --surface-2: #1a2440;
-          --ink: #e9edf8;
-          --dim: #9aa5c0;
-          --line: #26314f;
+          --bg: #080808;
+          --surface: #121212;
+          --surface-2: #1c1c1c;
+          --ink: #f0f0f0;
+          --dim: #a8a8a8;
+          --line: #2c2c2c;
           --c-blue: #7090ff;
           --c-teal: #2ccdbb;
           --c-amber: #f5b83d;
@@ -47,16 +47,16 @@
           --c-lime: #8ad15a;
           --ok: #3dd68c;
           --bad: #ff6369;
-          --on-tone: #0a0f1e;
+          --on-tone: #080808;
         }
       }
       [data-juh="dark"] {
-        --bg: #0a0f1e;
-        --surface: #111930;
-        --surface-2: #1a2440;
-        --ink: #e9edf8;
-        --dim: #9aa5c0;
-        --line: #26314f;
+        --bg: #080808;
+        --surface: #121212;
+        --surface-2: #1c1c1c;
+        --ink: #f0f0f0;
+        --dim: #a8a8a8;
+        --line: #2c2c2c;
         --c-blue: #7090ff;
         --c-teal: #2ccdbb;
         --c-amber: #f5b83d;
@@ -66,7 +66,7 @@
         --c-lime: #8ad15a;
         --ok: #3dd68c;
         --bad: #ff6369;
-        --on-tone: #0a0f1e;
+        --on-tone: #080808;
       }
       [data-juh="light"] {
         --bg: #f2f4fa;
@@ -480,7 +480,7 @@
           const d = h("div", {}, top);
           h("p", { class: "eyebrow", text: eyebrow }, d);
           h("h3", { class: "h3", text: title }, d);
-          const tag = h("span", { class: "role-tag", text: "Backend Lead" }, top);
+          const tag = h("span", { class: "role-tag", text: "Lead Backend Developer" }, top);
           tag.style.setProperty("--role", "var(--c-blue)");
           return top;
         }

@@ -873,7 +873,7 @@
     Anthropic: "var(--c-coral,   #e5482e)",
     "Microsoft Learning": "var(--c-amber,   #c47600)",
     Coursera: "var(--c-magenta, #cc2f86)",
-    "Cognitive Class": "var(--c-rose,    #db2777)",
+    "Cognitive Class": "var(--c-sky,     #38bdf8)",
     Udemy: "var(--c-sand,    #92400e)",
     "Gemini Gear": "var(--c-violet,  #6b47ee)",
   };
