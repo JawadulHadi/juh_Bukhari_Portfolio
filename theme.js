@@ -143,9 +143,10 @@
         "--muted": "#a3a3a3",
         "--color-divider": "rgba(255,255,255,.10)",
         "--page-grid": "none",
-        "--font-heading": "'DM Sans',system-ui,sans-serif",
-        "--font-body": "'DM Sans',system-ui,sans-serif",
-        "--font-mono": "'IBM Plex Mono',monospace",
+        "--font-heading": "Inter,system-ui,sans-serif",
+        "--font-heading-weight": "800",
+        "--font-body": "Inter,system-ui,sans-serif",
+        "--font-mono": "'JetBrains Mono','IBM Plex Mono',monospace",
       },
     },
   };
