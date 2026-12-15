@@ -39,6 +39,20 @@
       })();
     </script>
     <script src="./support.js"></script>
+<style id="juh-site-chrome">
+.jnav{position:sticky;top:0;z-index:100;background:rgba(6,6,6,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #1a1a1a;font-family:Inter,system-ui,sans-serif}
+.jnav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.jnav-logo{font-weight:800;font-size:18px;letter-spacing:-.5px;color:#f0f0f0;text-decoration:none}
+.jnav-logo span{color:#e63946}
+.jnav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.jnav-links a{font-size:13px;font-weight:500;color:#888;text-decoration:none;transition:color .2s;text-transform:uppercase;letter-spacing:.5px}
+.jnav-links a:hover,.jnav-links a[aria-current="page"]{color:#e63946}
+@media(max-width:768px){.jnav-links{display:none}}
+.jfoot{border-top:1px solid #1a1a1a;padding:24px 0;font-family:Inter,system-ui,sans-serif}
+.jfoot-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:#888}
+.jfoot-inner a{color:inherit;text-decoration:underline}
+.jfoot-quote{font-style:italic;opacity:.6}
+</style>
   <script>(function(d){var h=d.documentElement,o;h.classList.add('js');function m(){var r=d.getElementById('dc-root');if(!r||!r.firstElementChild)return 0;var p=d.getElementById('prerendered');if(p)p.remove();h.classList.remove('js');o.disconnect();return 1}o=new MutationObserver(m);o.observe(h,{childList:true,subtree:true});setTimeout(function(){if(!m())h.classList.remove('js')},5000)})(document)</script><style>.js #prerendered{display:none}</style>
 </head>
 
@@ -48,6 +62,7 @@
 <nav aria-label="Primary"><ul><li><a href="/#experience">Experience</a></li><li><a href="/#work">Work</a></li><li><a href="/#stack">Stack</a></li><li><a href="/#projects">Projects</a></li><li><a href="/talentnix">Case study</a></li><li><a href="/credentials">Credentials</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
 </div>
 <!-- prerender:end -->
+    <nav class="jnav" aria-label="Primary"><div class="jnav-inner"><a href="/" class="jnav-logo">JUH<span>.</span></a><ul class="jnav-links"><li><a href="/#experience">Experience</a></li><li><a href="/#work">Work</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#stack">Stack</a></li><li><a href="/talentnix" aria-current="page">Case study</a></li><li><a href="/credentials">Credentials</a></li><li><a href="/#services">Services</a></li><li><a href="/#contact">Contact</a></li></ul></div></nav>
     <x-dc>
       <helmet>
         <link
@@ -172,127 +187,7 @@
           font-family: var(--font-body);
         "
       >
-        <header
-          style="
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            background: color-mix(in srgb, var(--color-bg) 86%, transparent);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--color-divider);
-          "
-        >
-          <div
-            style="
-              max-width: 1120px;
-              margin: 0 auto;
-              padding: var(--space-3) var(--space-6);
-              display: flex;
-              align-items: center;
-              gap: var(--space-3) var(--space-6);
-              flex-wrap: wrap;
-            "
-          >
-            <a
-              href="/"
-              style="
-                display: flex;
-                align-items: center;
-                gap: var(--space-2);
-                text-decoration: none;
-                color: var(--color-text);
-              "
-            >
-              <span
-                style="
-                  font-family: var(--font-heading);
-                  font-size: 15px;
-                  letter-spacing: 0.12em;
-                  color: var(--color-accent);
-                  border: 1px solid var(--color-accent);
-                  padding: 2px 7px;
-                  border-radius: var(--radius-sm);
-                "
-                >JUH</span
-              >
-              <span
-                style="
-                  font-family: var(--font-heading);
-                  font-size: 19px;
-                  font-weight: 600;
-                "
-                >Jawad Ul Hadi</span
-              >
-            </a>
-            <nav
-              aria-label="Primary"
-              style="
-                display: flex;
-                gap: var(--space-2) var(--space-3);
-                flex-wrap: wrap;
-                font-family: var(--font-heading);
-                font-size: 15px;
-                flex: 1;
-              "
-            >
-              <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
-                <a
-                  href="{{ n.href }}"
-                  aria-current="{{ n.current }}"
-                  style="color: {{ n.color }}; text-decoration: none; padding-bottom: 2px; background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / {{ n.bar }} 1px no-repeat; transition: background-size .3s ease, color .2s ease;"
-                  style-hover="background-size: 100% 1px; color: var(--color-accent);"
-                  >{{ n.label }}</a
-                >
-              </sc-for>
-            </nav>
-            <div
-              style="
-                display: flex;
-                align-items: center;
-                flex-wrap: wrap;
-                gap: var(--space-3);
-                max-width: 100%;
-              "
-            >
-              <div
-                role="radiogroup"
-                aria-label="Theme"
-                style="
-                  display: flex;
-                  max-width: 100%;
-                  border: 1px solid var(--color-divider);
-                  border-radius: var(--radius-md);
-                  overflow-x: auto;
-                  scrollbar-width: none;
-                "
-              >
-                <sc-for
-                  list="{{ themeOpts }}"
-                  as="t"
-                  hint-placeholder-count="6"
-                >
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked="{{ t.checked }}"
-                    onClick="{{ t.pick }}"
-                    title="{{ t.desc }}"
-                    style="font-family: var(--font-heading); font-size: 13px; padding: 5px 11px; background: {{ t.bg }}; color: {{ t.fg }}; border: 0; cursor: pointer; transition: background-color .25s ease, color .25s ease;"
-                  >
-                    {{ t.label }}
-                  </button>
-                </sc-for>
-              </div>
-              <a
-                class="btn btn-primary"
-                href="resume.pdf"
-                target="_blank"
-                rel="noopener"
-                >Résumé</a
-              >
-            </div>
-          </div>
-        </header>
+
 
         <main
           style="max-width: 1120px; margin: 0 auto; padding: 0 var(--space-6)"
@@ -1422,24 +1317,10 @@ return { tier: 'retry', degraded: false, confidence: 'high', content: raw, provi
           </section>
         </main>
 
-        <footer style="border-top: 1px solid var(--color-divider)">
-          <div
-            style="
-              max-width: 1120px;
-              margin: 0 auto;
-              padding: var(--space-6);
-              display: flex;
-              justify-content: space-between;
-              gap: var(--space-4);
-              flex-wrap: wrap;
-              font-size: 13px;
-              color: var(--muted);
-            "
-          >
-            <span>© 2026 Jawad Ul Hadi · Lead Backend Developer</span>
-            <span style="font-style: italic"
-              >“Availability is a number. Correctness is a contract.”</span
-            >
+        <footer class="jfoot">
+          <div class="jfoot-inner">
+            <span>© 2026 Jawad Ul Hadi · Lead Backend Developer · <a href="/classic">Classic view</a></span>
+            <span class="jfoot-quote">“The best code is never rewritten, because it is flexible enough to evolve with the business.”</span>
           </div>
         </footer>
 
