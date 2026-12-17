@@ -62,7 +62,7 @@ const link = (href, text) =>
 const nav = (items) =>
   `<nav aria-label="Primary"><ul>${items.map((n) => `<li>${link(n.href === "#" ? "" : n.href, n.label)}</li>`).join("")}</ul></nav>`;
 const certItem = (c) =>
-  `<li>${link(c.href, c.title)} · ${esc(c.issuer)} · ${esc(c.date)}${c.href ? "" : ` · ${esc(c.action)}`}</li>`;
+  `<li>${link(c.href, c.title)} · ${esc(c.issuer)} · Completed ${esc(c.date)} · Credential ID: ${esc(c.credentialId)}${c.href ? "" : ` · ${esc(c.action)}`}</li>`;
 
 function issuerLine(w) {
   const list = w.JUH_CERT_ISSUERS || [];

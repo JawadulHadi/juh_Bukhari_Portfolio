@@ -8,7 +8,7 @@
 <meta property="og:title" content="Jawad Ul Hadi · Lead Backend Developer">
 <meta property="og:description" content="Lead backend developer building multi-tenant SaaS, AI platforms and high-performance APIs. Open to full-time roles.">
 <meta property="og:url" content="https://juhbukhari.vercel.app">
-<meta property="og:image" content="https://juhbukhari.vercel.app/assets/portrait.png">
+<meta property="og:image" content="https://juhbukhari.vercel.app/assets/portrait.webp">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
@@ -225,9 +225,9 @@ html :is(h1,h2,h3,h4,h5,h6){font-family:inherit;line-height:inherit;letter-spaci
       <div>
         <div class="hero-tag" data-reveal="">Open to full-time roles</div>
         <h1 data-reveal="">Jawad<br>Ul <span class="accent">Hadi</span></h1>
-        <p class="hero-sub" data-reveal="">Lead backend developer building resilient multi-tenant SaaS platforms, AI gateways and high-performance APIs. Since August 2026 I consult part-time for MicroAgility APAC, and I am looking for my next full-time role.</p>
+        <p class="hero-sub" data-reveal="">Lead backend developer building resilient multi-tenant SaaS platforms, AI gateways and high-performance APIs. I currently consult part-time for MicroAgility APAC while looking for my next full-time role.</p>
         <div class="hero-actions" data-reveal="">
-          <a href="https://gravatar.com/juhbukhari" target="_blank" rel="noopener" class="hbtn hbtn-primary">Contact me →</a>
+          <a href="#contact" class="hbtn hbtn-primary">Contact me →</a>
           <a href="#work" class="hbtn hbtn-ghost">View work</a>
           <a href="/resume.pdf" class="hbtn hbtn-ghost">Résumé</a>
         </div>
@@ -521,8 +521,8 @@ html :is(h1,h2,h3,h4,h5,h6){font-family:inherit;line-height:inherit;letter-spaci
     </div>
     <div class="stack-grid">
       <div class="stack-card" data-reveal="">
-        <h3><span id="cred-total">118</span> verified credentials</h3>
-        <p id="cred-issuers">Microsoft Learning 36 · LinkedIn Learning 23 · Google Cloud Skills Boost 21 · Anthropic 20 · IBM 14 · Udemy 1 · Coursera 1 · Cognitive Class 1 · Gemini Gear 1</p>
+        <h3><span id="cred-total">98</span> verified credentials</h3>
+        <p id="cred-issuers">LinkedIn Learning 23 · Google Cloud Skills Boost 21 · Anthropic 21 · Microsoft Learning 15 · IBM 14 · Coursera 1 · Udemy 1 · Gemini Gear 1 · Cognitive Class 1</p>
         <p style="margin-top:12px"><a href="/credentials" class="project-link">View all, with verification links →</a></p>
       </div>
       <div class="stack-card" data-reveal="">
@@ -638,7 +638,7 @@ try {
 // Active nav link
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll', () => {
+function updateActiveNavLink() {
   let current = '';
   sections.forEach(s => {
     if (window.scrollY >= s.offsetTop - 200) current = s.id;
@@ -646,7 +646,9 @@ window.addEventListener('scroll', () => {
   navLinks.forEach(a => {
     a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
   });
-});
+}
+window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+updateActiveNavLink();
 </script>
 
 
